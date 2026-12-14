@@ -8,7 +8,7 @@
 
 CRMMA 按周整理海关总署公开的境外生产企业注册记录。你可以查阅牛肉、猪肉和羊肉的当前名录，也可以沿着一条变化，查到具体的企业、申请和产品。
 
-[访问网站](https://gac2mla.vercel.app/)　·　[阅读周报](https://gac2mla.vercel.app/weekly)　·　微信搜一搜 **红肉准入动态**
+[访问网站](https://gac2mla.vercel.app/)　·　[阅读周报](https://gac2mla.vercel.app/weekly)　·　[微信小程序](#wechat)
 
 [![CRMMA 网站首页与微信小程序周报](images/cover.png)](https://gac2mla.vercel.app/)
 
@@ -44,9 +44,17 @@ CRMMA 将每种肉类的本周记录与上一有效周比较。某周缺少记�
 
 ![网站的三类红肉概览与小程序的国家及地区名录](images/markets.png)
 
+<a name="wechat"></a>
+
 ## 05　在微信里随手查
 
-在微信搜一搜输入 **红肉准入动态**，选择「小程序」。打开就能读周报，也可以按国家查找企业，把具体档案分享给同事。网站和小程序均支持中文与英文。
+用微信扫一扫，或在微信小程序中搜索 **红肉准入动态**。
+
+<p align="center">
+  <img src="images/wechat-code.jpg" width="215" alt="红肉准入动态微信小程序码">
+</p>
+
+打开就能读周报，也可以按国家查找企业，把具体档案分享给同事。网站和小程序均支持中文与英文。
 
 ![小程序的周报、澳大利亚牛肉企业名录和企业详情](images/wechat.png)
 

@@ -8,7 +8,7 @@ Which beef products are listed under a particular overseas producer? Has the sta
 
 CRMMA tracks public registration records for beef, pork and lamb published by China’s General Administration of Customs. Browse current listings or follow a weekly change down to the company, registration and individual product.
 
-[Visit CRMMA](https://gac2mla.vercel.app/) · [Read the weekly reports](https://gac2mla.vercel.app/weekly) · Search WeChat for **红肉准入动态**
+[Visit CRMMA](https://gac2mla.vercel.app/) · [Read the weekly reports](https://gac2mla.vercel.app/weekly) · [WeChat Mini Program](#wechat)
 
 [![CRMMA on the web and the weekly report in WeChat](images/cover.png)](https://gac2mla.vercel.app/)
 
@@ -44,9 +44,17 @@ For a closer look at one origin, [choose a country or region](https://gac2mla.ve
 
 ![The three meat categories on the website and the country directory in WeChat](images/markets.png)
 
+<a name="wechat"></a>
+
 ## 05　Look up a record in WeChat
 
-Search WeChat for **红肉准入动态** and select Mini Programs. Read the latest report, find a producer by country or share a company profile with a colleague. Both the website and the Mini Program support Chinese and English.
+Scan with WeChat or search Mini Programs for **红肉准入动态**.
+
+<p align="center">
+  <img src="images/wechat-code.jpg" width="215" alt="WeChat Mini Program code for 红肉准入动态">
+</p>
+
+Read the latest report, find a producer by country or share a company profile with a colleague. Both the website and the Mini Program support Chinese and English.
 
 ![WeChat screens showing the weekly report, Australian beef directory and company profile](images/wechat.png)
 

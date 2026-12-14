@@ -1,34 +1,65 @@
+中文 · [English](README.en.md)
+
 # CRMMA · 中国红肉市场准入观察
 
-[正式网站](https://gac2mla.vercel.app/) · [Live website](https://gac2mla.vercel.app/weekly)
+**看清准入名录，也看见每周变化。**
 
-跨周比较公开注册名录，观察境外企业在华注册状态与产品范围的变化。这里展示 React 网站和微信原生小程序的客户端实现。两个客户端都使用虚构数据，企业、编号、分类编码、注册关系、周报和变化记录均为演示，不能用于进口或合规判断。
+一家境外企业目前登记了哪些牛肉产品？上周还能查到的那份申请，这周状态变了吗？
 
-## 本地体验
+CRMMA 按周整理海关总署公开的境外生产企业注册记录。你可以查阅牛肉、猪肉和羊肉的当前名录，也可以沿着一条变化，查到具体的企业、申请和产品。
 
-使用 Node.js 22.13+ 和 npm。首次安装依赖需要网络。安装后，演示查询在设备内完成，不需要数据库、云账户或业务接口。
+[访问网站](https://gac2mla.vercel.app/)　·　[阅读周报](https://gac2mla.vercel.app/weekly)　·　微信搜一搜 **红肉准入动态**
 
-```sh
-npm ci
-npm run dev
-```
+[![CRMMA 网站首页与微信小程序周报](images/cover.png)](https://gac2mla.vercel.app/)
 
-- 网站打开终端显示的本机地址。进入周报，从第 8 周展开事件，搜索企业 `DEMO-AUS-001` 查看两份申请和连续变化。
-- 运行 `npm run build:mini`，用微信开发者工具导入 `miniprogram/`。配置使用测试标识，可按开发者工具要求选择自己的测试 AppID。无需开通云开发。
-- 运行 `npm run build` 构建两端，`npm test` 运行测试。开发者工具自身的安装、登录或预览可能需要网络。
+## 01　变化，藏在两次记录之间
 
-## 值得核对的三个场景
+假设一家企业上周登记了冷冻牛肉，这周的记录里多了冷鲜牛肉，注册地址也变了。只看今天的名录，你能查到新地址和两类产品。把两周的记录放在一起，才能看出哪一项是新增的。
 
-1. 第 8 周有企业离开名录，也有申请注销后仍在名录中的企业。打开企业档案对照状态和当前申请。
-2. 第 5 周羊肉缺采，猪肉完成采集且没有变化。第 6 周羊肉与第 4 周比较。
-3. 从国家进入产品分类，再查看关联企业。清除国家筛选后，范围扩大到同肉类的所有国家。
+CRMMA 将每种肉类的本周记录与上一有效周比较。某周缺少记录时，下一次会回到最近有记录的一周进行比较。
 
-`shared/` 是两端共用的数据类型、文案和展示规则。`demo/query.ts` 定义可重复生成的示例及内存查询。`web/` 和 `miniprogram/` 分别实现浏览器与微信交互。生产端的采集、数据库、历史快照、云函数和发布工具不随示例提供。
+![网站首页示例，左右两张记录标出地址变更和新增冷鲜牛肉](images/changes.png)
 
-## English
+## 02　先读一周的变化，再看每一条记录
 
-Explore weekly changes in overseas food registrations through a React website and a native WeChat Mini Program. Countries and meat types provide context. All companies, identifiers, product codes, registrations and reports in this demo are fictional. Do not use them for compliance decisions.
+[2026 年第 50 周](https://gac2mla.vercel.app/weekly?week=2026-W50)，澳大利亚牛肉名录新增 **7 条企业记录**，合计涉及 **79 项注册产品范围**。同期，猪肉和羊肉名录均未记录到企业事件。
 
-After installing dependencies, run `npm run dev` for the website or `npm run build:mini` and import `miniprogram/` in WeChat DevTools. Try searching for `DEMO-AUS-001`. Both clients query the same in-memory dataset. No production services are required.
+展开这期周报，就能逐条查看这 7 条记录，了解每家企业涉及哪些申请和产品。
 
-© CRMMA. Source available for review. No open-source license is granted for original project material. Third-party components retain their respective licenses.
+[![第 50 周双语周报的中文页面，首条事件已展开](images/weekly.png)](https://gac2mla.vercel.app/weekly?week=2026-W50)
+
+## 03　从一条事件，查到一项产品
+
+点开第一条企业收录事件，可以看到该企业当周有 **1 项注册申请、8 项产品范围**。打开申请明细，还能查到每一项产品的名称、HS 商品编码和 CIQ 检验检疫编码。
+
+如果关心的是某一种产品，也可以从产品分类反过来查，看看还有哪些企业登记了它。
+
+![同一企业的档案与注册明细，展示申请和产品的对应关系](images/record.png)
+
+## 04　从你关心的市场开始
+
+想比较牛肉、猪肉和羊肉的名录覆盖情况？从[红肉](https://gac2mla.vercel.app/meats)进入，查看各类肉品涉及的国家、企业和产品。
+
+如果你长期关注一个来源国，可以从[国家／地区](https://gac2mla.vercel.app/countries)进入，在同一市场内切换事件、企业和分类，查看近五周的变化。
+
+![网站的三类红肉概览与小程序的国家及地区名录](images/markets.png)
+
+## 05　在微信里随手查
+
+在微信搜一搜输入 **红肉准入动态**，选择「小程序」。打开就能读周报，也可以按国家查找企业，把具体档案分享给同事。网站和小程序均支持中文与英文。
+
+![小程序的周报、澳大利亚牛肉企业名录和企业详情](images/wechat.png)
+
+同一期周报，网站标题标出所属自然周，小程序标出实际比较的采集日期。
+
+## 06　每一份观察，都有据可循
+
+数据来自海关总署公开的进口食品境外生产企业注册信息。某项申请注销后，企业仍可能出现在名录中。判断变化时，需要分别核对申请状态和企业是否在列。
+
+注册记录不能证明实际交易、企业经营状况或某批货物符合进口要求。
+
+[了解数据来源与统计方式](https://gac2mla.vercel.app/methodology)　·　[阅读最新周报 →](https://gac2mla.vercel.app/weekly)
+
+---
+
+截图记录了 2026 年第 50 周的产品界面。两周对比图为首页示例。本地体验版使用模拟数据，最新记录请以网站或微信小程序为准。

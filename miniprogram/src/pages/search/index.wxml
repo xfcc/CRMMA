@@ -1,0 +1,33 @@
+<view style="background:#752525;color:white;text-align:center;padding:8rpx;font-size:24rpx">演示版 · 虚构数据 / Fictional data</view>
+<view class="page" style="--font-scale:{{fontScale || 1}}">
+  <search-bar wx:if="{{ready}}" value="{{value}}" applied-value="{{search}}" placeholder="{{placeholder}}" search-text="{{labels.search}}" clear-text="{{labels.clear}}" bind:input="input" bind:submit="submit" bind:clear="clear"/>
+  <view wx:if="{{companyList}}" class="company-search-heading">
+    <view class="company-search-count">
+      <text wx:if="{{regionText}}" class="tag">{{regionText}}</text>
+      <text wx:if="{{submitted && (!loading || filterTarget !== null) && !error}}" class="meta">{{labels.total}} {{total}} {{labels.count}}</text>
+      <text wx:if="{{filterTarget !== null}}" class="company-filter-status" role="status" aria-live="polite">{{labels.filteringCompanies}}</text>
+    </view>
+    <button class="company-filter-tag {{activeOnly ? 'company-filter-tag-selected' : ''}}"
+      disabled="{{loading && !rows.length && filterTarget === null}}" aria-busy="{{filterTarget !== null}}" aria-label="{{activeOnly ? labels.activeOnlyOn : labels.activeOnlyOff}}" bindtap="toggleActiveOnly">
+      <view class="company-filter-tag-body">
+        <view class="company-filter-tag-mark" aria-hidden="true"/>
+        <text>{{labels.activeOnly}}</text>
+      </view>
+    </button>
+  </view>
+  <feedback wx:if="{{filterError}}" error="{{labels.companyFilterFailed}}" bind:retry="toggleActiveOnly"/>
+  <feedback loading="{{loading && !rows.length}}" error="{{!rows.length ? error : ''}}" cached="{{cached}}" empty="{{submitted && !loading && !error && !filterError && !rows.length}}" empty-text="{{activeOnly ? (search ? labels.noActiveCompanyMatches : labels.noActiveCompanies) : search ? (zh ? '没有匹配的结果，试试更短的关键词。' : 'No matches. Try a shorter search term.') : labels.empty}}" bind:retry="retry"/>
+  <view wx:if="{{!companyList && submitted && rows.length}}" class="meta">{{labels.total}} {{total}} {{labels.count}}</view>
+  <button wx:for="{{rows}}" wx:key="resultKey" class="search-result" style="width:100%;margin:0" data-index="{{index}}" bindtap="open">
+    <view>
+      <view class="record-title">{{item.nameText}}</view>
+      <view class="meta">{{item.categoryKey ? item.codeText : country ? item.country_code : (item.country_name || item.country_code || item.meatText)}}<text wx:if="{{item.reg_co}}"> · {{item.reg_co}}</text></view>
+      <view wx:if="{{country && item.companyCounts.length}}" class="country-stats">
+        <text wx:for="{{item.companyCounts}}" wx:for-item="stat" wx:key="key">{{stat.label}} <text class="number">{{stat.count}}</text></text>
+      </view>
+    </view>
+    <text class="query-chevron" aria-hidden="true">›</text>
+  </button>
+  <feedback wx:if="{{rows.length && error}}" error="{{error}}" bind:retry="retry"/>
+  <button wx:if="{{rows.length && rows.length < total && !error}}" class="secondary search-more" aria-busy="{{loading}}" disabled="{{loading}}" bindtap="more">{{loading ? labels.loading : labels.more}}</button>
+</view>

@@ -1,0 +1,26 @@
+.country-directory { padding-inline: 22rpx; }
+.country-directory .query-tools { margin: 0 7rpx; }
+.country-directory .title { margin: 8rpx 0; overflow-wrap: anywhere; }
+.country-intro { margin: 0 7rpx 18rpx; }
+.country-list-heading {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 12rpx;
+  margin: 0 7rpx; padding: 17rpx 0 20rpx; border-top: 1rpx solid var(--line);
+  font-size: calc(25rpx * var(--font-scale, 1)); font-weight: 650;
+}
+button.country-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 18rpx;
+  padding: 17rpx 24rpx; min-height: 44px; text-align: left; border-radius: 16rpx;
+  border: 1rpx solid var(--line); background: var(--surface); color: var(--ink);
+  box-shadow: 0 3rpx 10rpx rgba(28,18,18,.045); font-weight: 400;
+}
+button.country-row { transition: background-color var(--motion-press) var(--motion-ease); }
+button.country-row:active { opacity: 1; background: var(--tone); }
+.country-flag {
+  flex: none; width: 30px; text-align: center;
+  font: 23px/1.1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+.country-copy { flex: 1; min-width: 0; }
+.country-identity { display: flex; flex-wrap: wrap; align-items: center; gap: 8rpx 12rpx; }
+.country-identity .record-title { font-size: calc(30rpx * var(--font-scale, 1)); font-weight: 700; }
+.country-code { padding: 2rpx 8rpx; border-radius: 6rpx; color: var(--primary); background: var(--tone); font-size: calc(22rpx * var(--font-scale, 1)); }
+.country-arrow { flex: none; color: var(--primary); font-size: 37rpx; }

@@ -1,0 +1,8 @@
+<view style="background:#752525;color:white;text-align:center;padding:8rpx;font-size:24rpx">演示版 · 虚构数据 / Fictional data</view>
+<view class="page" style="--font-scale:{{fontScale || 1}}">
+  <view wx:if="{{name}}" class="record-title company-history-title" role="heading">{{name}}</view>
+  <feedback loading="{{loading && !rows.length}}" error="{{!rows.length ? error : ''}}" cached="{{cached}}" empty="{{ready && !loading && !error && !rows.length}}" empty-text="{{labels.noEvents}}" retryable="{{ready}}" bind:retry="retry"/>
+  <event-card wx:for="{{rows}}" wx:key="event_id" event="{{item}}" company-history="{{true}}" detail-history="{{true}}" show-week="{{index === 0 || item.week_id !== rows[index - 1].week_id}}"/>
+  <feedback wx:if="{{rows.length && error}}" error="{{error}}" bind:retry="retry"/>
+  <button wx:if="{{rows.length && rows.length < total && !error}}" class="secondary company-history-more" aria-busy="{{loading}}" disabled="{{loading}}" bindtap="more">{{loading ? labels.loading : labels.more}}</button>
+</view>

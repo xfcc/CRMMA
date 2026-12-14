@@ -1,0 +1,31 @@
+{
+  "pages": [
+    "pages/weekly/index",
+    "pages/meats/index",
+    "pages/countries/index",
+    "pages/settings/index",
+    "pages/methodology/index",
+    "pages/browse/index",
+    "pages/profile/index",
+    "pages/company-events/index",
+    "pages/guide/index",
+    "pages/search/index",
+    "pages/filters/index"
+  ],
+  "darkmode": true,
+  "themeLocation": "theme.json",
+  "window": {
+    "navigationBarTitleText": "红肉准入动态",
+    "navigationBarBackgroundColor": "@canvas",
+    "navigationBarTextStyle": "@navigationText",
+    "backgroundColor": "@canvas",
+    "backgroundTextStyle": "@backgroundText"
+  },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "style": "v2",
+  "usingComponents": {
+    "feedback": "/components/feedback/index",
+    "event-card": "/components/event-card/index"
+  }
+}

@@ -1,0 +1,11 @@
+.filter-picker { display: flex; align-items: center; justify-content: space-between; gap: 16rpx; }
+.filter-options { display: block; }
+.filter-option { display: flex; align-items: center; justify-content: space-between; gap: 16rpx; min-height: 44px; border-bottom: 1rpx solid var(--line); }
+.filter-option:last-child { border-bottom: 0; }
+.filter-switch { min-height: 44px; }
+.filter-page-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16rpx; margin-top: 40rpx; }
+.filter-page-actions button { width: 100%; margin: 0; }
+
+@media (prefers-color-scheme: dark) {
+  .filter-page-actions button[disabled] { background: var(--tone); color: var(--muted); opacity: .75; }
+}

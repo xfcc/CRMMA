@@ -1,0 +1,9 @@
+.settings-card { margin: 0 0 24rpx; }
+.settings-card .subtitle { margin: 0 0 16rpx; }
+.settings-card .detail-line:last-child { border-bottom: 0; }
+.settings-contact-title { margin-bottom: 6rpx; font-weight: 600; }
+.settings-contact {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 12rpx 20rpx; margin-top: 18rpx; padding-top: 16rpx; border-top: 1rpx solid var(--line);
+}
+.settings-email { color: var(--primary); font-weight: 600; overflow-wrap: anywhere; }

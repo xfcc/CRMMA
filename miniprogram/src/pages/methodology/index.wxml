@@ -1,0 +1,4 @@
+<view style="background:#752525;color:white;text-align:center;padding:8rpx;font-size:24rpx">演示版 · 虚构数据 / Fictional data</view>
+<view wx:if="{{redirectFailed}}" class="page" style="--font-scale:{{fontScale || 1}}">
+  <button bindtap="openGuide">{{zh ? '打开数据说明' : 'Open the data guide'}}</button>
+</view>

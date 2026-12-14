@@ -1,0 +1,8 @@
+node_modules/
+web/dist/
+miniprogram/miniprogram/
+miniprogram/src/demo.ts
+miniprogram/src/shared/
+project.private.config.json
+.DS_Store
+.env*

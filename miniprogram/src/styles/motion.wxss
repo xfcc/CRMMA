@@ -1,0 +1,38 @@
+/* Motion is opt-in. A renderer that cannot read the system preference stays static. */
+page {
+  --motion-press: 0ms;
+  --motion-state: 0ms;
+  --motion-enter: 0ms;
+  --motion-exit: 0ms;
+  --motion-ease: cubic-bezier(.22, .72, .30, 1);
+}
+.motion-panel { max-height: 0; overflow: hidden; opacity: 0; visibility: hidden; pointer-events: none; }
+.motion-panel-open { max-height: none; opacity: 1; visibility: visible; pointer-events: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  page {
+    --motion-press: 95ms;
+    --motion-state: 150ms;
+    --motion-enter: 180ms;
+    --motion-exit: 115ms;
+  }
+  .motion-panel {
+    transition: opacity var(--motion-exit) var(--motion-ease), visibility 0ms var(--motion-exit);
+    transition: opacity var(--motion-exit) var(--motion-ease),
+      visibility 0ms var(--motion-exit), max-height 0ms var(--motion-exit) allow-discrete;
+  }
+  .motion-panel-open {
+    transition: opacity var(--motion-enter) var(--motion-ease);
+  }
+  button, .btn {
+    transition: opacity var(--motion-press) var(--motion-ease);
+  }
+  .motion-arrive {
+    animation: motion-appear var(--motion-enter) var(--motion-ease);
+  }
+  .motion-chevron { transition: transform var(--motion-state) var(--motion-ease); }
+}
+@keyframes motion-appear {
+  from { opacity: .72; }
+  to { opacity: 1; }
+}

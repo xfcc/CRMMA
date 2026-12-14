@@ -1,0 +1,5 @@
+{
+  "enablePullDownRefresh": false,
+  "onReachBottomDistance": 120,
+  "navigationBarTitleText": "历史与名录"
+}

@@ -1,0 +1,138 @@
+<view style="background:#752525;color:white;text-align:center;padding:8rpx;font-size:24rpx">演示版 · 虚构数据 / Fictional data</view>
+<template name="report-content">
+  <view class="issue-content">
+    <text wx:if="{{item.bodyText}}" class="report-body {{reveal ? 'latest-enter latest-enter-body' : ''}}" selectable>{{item.bodyText}}</text>
+    <button wx:if="{{item.event_count !== 0}}" class="report-toggle featured-toggle {{reveal ? 'latest-enter latest-enter-action' : ''}}" aria-expanded="{{expansion.eventsOpen || false}}" data-week="{{item.week_id}}" bindtap="toggle">
+      <text>{{expansion.eventsOpen ? (zh ? '收起事件明细' : 'Hide event details') : (zh ? '展开事件明细' : 'Show event details')}}</text>
+      <view class="report-chevron motion-chevron {{expansion.eventsOpen ? 'open' : ''}}" aria-hidden="true"/>
+    </button>
+    <view wx:if="{{item.event_count !== 0}}" class="motion-panel {{expansion.eventsOpen ? 'motion-panel-open' : ''}}" aria-hidden="{{!expansion.eventsOpen}}">
+      <view wx:if="{{expansion.eventsOpen || (motionEventWeek === item.week_id && expansion.rows.length <= 10)}}" class="report-events">
+        <view wx:if="{{expansion.loading}}" class="muted">{{zh ? '读取中…' : 'Loading…'}}</view>
+        <view wx:if="{{expansion.error}}" class="muted">{{expansion.error}}</view>
+        <event-card wx:for="{{expansion.rows}}" wx:for-item="event" wx:key="event_id" event="{{event}}" in-weekly="{{true}}"/>
+        <view wx:if="{{expansion.page && !expansion.total}}" class="muted">{{zh ? '当周没有事件' : 'No events this week'}}</view>
+        <button wx:if="{{!expansion.loading && (expansion.error || expansion.rows.length < expansion.total)}}" class="secondary" data-week="{{item.week_id}}" bindtap="moreEvents">{{expansion.error ? (zh ? '重试' : 'Retry') : (zh ? '加载更多事件' : 'More events')}}</button>
+      </view>
+    </view>
+  </view>
+</template>
+<template name="home-shortcuts">
+  <view class="home-shortcuts">
+    <view class="home-section-title" role="heading">{{zh ? '快速入口' : 'Quick links'}}</view>
+    <scroll-view class="quick-links-scroll" scroll-x="{{true}}">
+      <view class="quick-links">
+        <navigator class="quick-link" url="/pages/meats/index" open-type="navigate" hover-class="quick-link-pressed" hover-start-time="{{0}}" hover-stay-time="{{75}}">
+          <image class="quick-icon" src="/assets/tabs/meats-active.png" mode="aspectFit" aria-hidden="true"/>
+          <text>{{zh ? '红肉' : 'Red meat'}}</text>
+        </navigator>
+        <navigator class="quick-link" url="/pages/countries/index" open-type="navigate" hover-class="quick-link-pressed" hover-start-time="{{0}}" hover-stay-time="{{75}}">
+          <image class="quick-icon" src="/assets/tabs/countries-active.png" mode="aspectFit" aria-hidden="true"/>
+          <text>{{zh ? '国家' : 'Countries'}}</text>
+        </navigator>
+        <navigator class="quick-link" url="/pages/guide/index" open-type="navigate" hover-class="quick-link-pressed" hover-start-time="{{0}}" hover-stay-time="{{75}}">
+          <view class="quick-icon quick-guide-icon" aria-hidden="true"><view class="quick-guide-page"/></view>
+          <text>{{zh ? '数据说明' : 'Data guide'}}</text>
+        </navigator>
+        <navigator class="quick-link" url="/pages/settings/index" open-type="navigate" hover-class="quick-link-pressed" hover-start-time="{{0}}" hover-stay-time="{{75}}">
+          <image class="quick-icon" src="/assets/tabs/settings-active.png" mode="aspectFit" aria-hidden="true"/>
+          <text>{{zh ? '设置' : 'Settings'}}</text>
+        </navigator>
+      </view>
+    </scroll-view>
+  </view>
+</template>
+<view class="weekly-sticky-nav {{compactNav ? 'is-visible' : ''}}" aria-hidden="{{!compactNav}}" style="padding-top:{{navTop}}px;--font-scale:{{fontScale || 1}}">
+  <view class="weekly-nav-row" style="min-height:{{navHeight}}px;padding-right:{{navSide}}px">
+    <view class="weekly-sticky-title" role="heading">{{zh ? '红肉准入动态' : 'Red Meat Access'}}</view>
+  </view>
+</view>
+<view class="weekly-cover" style="padding-top:{{navTop}}px;--font-scale:{{fontScale || 1}}">
+  <view class="weekly-nav-row" style="min-height:{{navHeight}}px;padding-right:{{navSide}}px">
+    <view class="weekly-brand {{compactNav ? 'is-hidden' : ''}}" aria-hidden="{{compactNav}}">
+      <image class="weekly-brand-mark" src="/assets/home/brand-meat.png" mode="aspectFit" aria-hidden="true"/>
+      <view class="weekly-brand-copy">
+        <view class="weekly-brand-name" role="heading">{{zh ? '红肉准入动态' : 'Red Meat Access'}}</view>
+        <view class="weekly-brand-caption">{{zh ? '中国进口红肉 · 准入观察' : 'China imports · Access monitor'}}</view>
+      </view>
+    </view>
+  </view>
+  <view class="intro-updated">
+    <text>{{zh ? '数据来源：海关总署' : 'Source: GACC'}}</text>
+    <text wx:if="{{rows.length && rows[0].updatedDateText}}" class="intro-updated-date">{{zh ? '更新时间：' : 'Updated: '}}{{rows[0].updatedDateText}}</text>
+  </view>
+  <view class="intro-scene">
+    <view class="intro-landscape" aria-hidden="true">
+      <image class="intro-landscape-image" src="/assets/home/pasture-panorama.jpg" mode="aspectFit"/>
+    </view>
+    <view class="intro-copy">
+      <view wx:if="{{zh}}" class="intro-description">
+        <view>追踪全球红肉准入名录，</view>
+        <view>洞察进口准入变化。</view>
+      </view>
+      <view wx:else class="intro-description">Track red meat registers and changes in access to China.</view>
+    </view>
+  </view>
+</view>
+<view class="page weekly-page" style="--font-scale:{{fontScale || 1}}">
+  <feedback cached="{{cached}}"/>
+  <view class="issue issue-featured" aria-busy="{{!rows.length && !error && !version}}">
+    <view class="issue-kicker">{{zh ? '最新周报' : 'Latest report'}}</view>
+    <block wx:if="{{rows.length}}">
+      <view class="issue-head">
+        <view class="issue-head-main {{revealLatest ? 'latest-enter' : ''}}">
+          <view class="issue-period">
+            <view class="issue-number" role="heading">{{rows[0].weekTitle}}</view>
+            <view wx:if="{{rows[0].comparisonText}}" class="issue-date">{{rows[0].comparisonText}}</view>
+          </view>
+          <text class="report-count">{{rows[0].event_count}} {{zh ? '条事件' : (rows[0].event_count === 1 ? 'event' : 'events')}}</text>
+        </view>
+      </view>
+      <template is="report-content" data="{{item: rows[0], expansion: expansions[rows[0].week_id], motionEventWeek: motionEventWeek, zh: zh, reveal: revealLatest}}"/>
+    </block>
+    <block wx:elif="{{!error && !version}}">
+      <view class="issue-head" role="status" aria-label="{{zh ? '正在读取周报' : 'Loading the weekly report'}}">
+        <view class="issue-head-main" aria-hidden="true">
+          <view class="issue-period">
+            <view class="issue-number skeleton-title"><view class="skeleton-bar"/></view>
+            <view class="issue-date skeleton-date"><view class="skeleton-bar"/></view>
+          </view>
+          <view class="skeleton-count"/>
+        </view>
+      </view>
+      <view class="issue-content" aria-hidden="true">
+        <view class="report-body skeleton-copy">
+          <view wx:for="{{[96, 89, 73, 94, 87, 59]}}" wx:key="*this" class="skeleton-line {{index === 3 ? 'skeleton-paragraph' : ''}}">
+            <view class="skeleton-bar" style="width:{{item}}%"/>
+          </view>
+        </view>
+        <view class="skeleton-action"><view class="skeleton-bar"/></view>
+      </view>
+    </block>
+    <view wx:else class="issue-content">
+      <feedback error="{{error}}" empty="{{!error}}" empty-text="{{zh ? '暂无已发布周报' : 'No reports published yet'}}" bind:retry="retry"/>
+    </view>
+  </view>
+  <template is="home-shortcuts" data="{{zh: zh}}"/>
+  <block wx:for="{{rows}}" wx:key="week_id">
+    <view wx:if="{{index === 1}}" class="home-section-title issue-archive-title" role="heading">{{zh ? '往期周报' : 'Earlier reports'}}</view>
+    <view wx:if="{{index > 0}}" class="issue issue-archived {{index === 1 ? 'archive-first' : ''}} {{index === rows.length - 1 ? 'archive-last' : ''}}">
+      <button class="report-toggle archive-toggle" aria-expanded="{{expansions[item.week_id].open || false}}" data-week="{{item.week_id}}" bindtap="toggleReport">
+        <view class="archive-icon" aria-hidden="true"><view class="quick-guide-page"/></view>
+        <view class="issue-period">
+          <view class="issue-number">{{item.weekTitle}}</view>
+          <view wx:if="{{item.comparisonText}}" class="issue-date">{{item.comparisonText}}</view>
+        </view>
+        <view class="report-toggle-meta">
+          <text class="report-count">{{item.event_count}} {{zh ? '条事件' : (item.event_count === 1 ? 'event' : 'events')}}</text>
+          <view class="report-chevron motion-chevron {{expansions[item.week_id].open ? 'open' : ''}}" aria-hidden="true"/>
+        </view>
+      </button>
+      <view class="motion-panel {{expansions[item.week_id].open ? 'motion-panel-open' : ''}}" aria-hidden="{{!expansions[item.week_id].open}}">
+        <template is="report-content" data="{{item: item, expansion: expansions[item.week_id], motionEventWeek: motionEventWeek, zh: zh}}"/>
+      </view>
+    </view>
+  </block>
+  <feedback wx:if="{{rows.length && error}}" error="{{error}}" bind:retry="retry"/>
+  <button wx:if="{{next && !error}}" class="secondary archive-more" bindtap="more" aria-busy="{{loading}}" disabled="{{loading}}">{{loading ? (zh ? '读取中…' : 'Loading…') : (zh ? '加载更早的周报' : 'Load earlier reports')}}</button>
+</view>

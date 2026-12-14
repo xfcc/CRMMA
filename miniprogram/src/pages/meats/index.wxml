@@ -1,0 +1,19 @@
+<view style="background:#752525;color:white;text-align:center;padding:8rpx;font-size:24rpx">演示版 · 虚构数据 / Fictional data</view>
+<view class="page market-page" style="--font-scale:{{fontScale || 1}}">
+  <view class="market-heading">
+    <view class="title">{{zh ? '红肉市场' : 'Red meat markets'}}</view>
+    <view class="muted">{{zh ? '按肉类浏览当前进口准入名录' : 'Browse the current import access register by meat type.'}}</view>
+  </view>
+  <feedback loading="{{loading && !rows.length}}" error="{{error}}" cached="{{cached}}" bind:retry="load"/>
+  <view class="market-card" wx:for="{{rows}}" wx:key="register_type" data-meat="{{item.register_type}}" bindtap="open" hover-class="market-pressed" hover-start-time="{{0}}" hover-stay-time="{{75}}">
+    <view class="row market-card-heading">
+      <view class="record-title">{{item.name}}</view>
+      <text class="market-arrow" aria-hidden="true">→</text>
+    </view>
+    <view class="metric-grid market-metrics">
+      <view><view class="number">{{item.ciq_category_count == null ? '—' : item.ciq_category_count}}</view><view class="muted">{{zh ? '具体产品' : 'Products'}}</view></view>
+      <view><view class="number">{{item.company_count == null ? '—' : item.company_count}}</view><view class="muted">{{labels.records}}</view></view>
+    </view>
+  </view>
+  <view class="source">{{labels.boundary}}</view>
+</view>

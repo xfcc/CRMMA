@@ -1,0 +1,105 @@
+<template name="company-detail">
+  <view class="company-detail">
+    <view class="company-overview">
+      <view class="company-context">
+        <text>{{profile.country_name || profile.country_code}}</text><text class="company-separator" aria-hidden="true">·</text><text>{{profile.meatText}}</text>
+        <text wx:if="{{!profile.is_current}}" class="tag">{{labels.historic}}</text>
+      </view>
+      <view class="company-name" role="heading">{{profile.nameText}}</view>
+      <view class="company-overview-status">
+        <text class="company-label">{{zh ? '注册状态' : 'Registration status'}}</text>
+        <text class="company-status">{{profile.status_name || '—'}}</text>
+      </view>
+      <view class="company-identity">
+        <view class="company-field">
+          <view class="company-label">{{zh ? '海关注册编号' : 'GACC registration no.'}}</view>
+          <text class="company-value code" selectable>{{profile.reg_co || '—'}}</text>
+        </view>
+        <view class="company-field">
+          <view class="company-label">{{zh ? '海外编号' : 'Overseas no.'}}</view>
+          <text class="company-value code" selectable>{{profile.org_no || '—'}}</text>
+        </view>
+        <view class="company-field company-field-wide">
+          <view class="company-label">{{zh ? '地址' : 'Address'}}</view>
+          <text class="company-value" selectable>{{profile.enterprise_address || '—'}}</text>
+        </view>
+      </view>
+      <view wx:if="{{!hasPreviousPage}}" class="company-browse-return">
+        <button class="secondary company-action" bindtap="back">{{zh ? '查看名录' : 'Browse register'}} <text aria-hidden="true">›</text></button>
+      </view>
+    </view>
+
+    <view class="company-section">
+      <view class="company-section-title" role="heading">{{zh ? '注册申请与关联产品' : 'Registrations & associated products'}}</view>
+      <feedback loading="{{applicationLoading && !applications.length}}" error="{{applicationError}}" empty="{{!applicationLoading && !applicationError && !applications.length}}" bind:retry="applications"/>
+      <view wx:for="{{applications}}" wx:key="app_seq_no" class="company-registration">
+        <view class="company-registration-header">
+          <view class="company-registration-id">
+            <view class="company-label">{{zh ? '申请编号' : 'Application no.'}}</view>
+            <text class="company-value code" selectable>{{item.app_seq_no || '—'}}</text>
+          </view>
+          <text class="company-status" aria-label="{{(zh ? '注册状态 ' : 'Registration status ') + (item.status_name || '—')}}">{{item.status_name || '—'}}</text>
+        </view>
+        <view class="company-application-details">
+          <view class="company-field">
+            <view class="company-label">{{zh ? '起始日期' : 'Start date'}}</view>
+            <view class="company-value company-date">{{item.start_date || '—'}}</view>
+          </view>
+          <view class="company-field">
+            <view class="company-label">{{zh ? '到期日期' : 'Expiry date'}}</view>
+            <view class="company-value company-date">{{item.end_date || '—'}}</view>
+          </view>
+          <view wx:if="{{(item.org_no || '') !== (profile.org_no || '')}}" class="company-field company-field-wide">
+            <view class="company-label">{{zh ? '海外编号' : 'Overseas no.'}}</view>
+            <text class="company-value code" selectable>{{item.org_no || '—'}}</text>
+          </view>
+          <view wx:if="{{item.enterprise_name && item.enterprise_name !== profile.enterprise_name}}" class="company-field company-field-wide">
+            <view class="company-label">{{zh ? '登记名称' : 'Registered name'}}</view>
+            <text class="company-value" selectable>{{item.enterprise_name}}</text>
+          </view>
+          <view wx:if="{{item.enterprise_address && item.enterprise_address !== profile.enterprise_address}}" class="company-field company-field-wide">
+            <view class="company-label">{{zh ? '登记地址' : 'Registered address'}}</view>
+            <text class="company-value" selectable>{{item.enterprise_address}}</text>
+          </view>
+        </view>
+        <view class="company-products">
+          <view class="company-products-heading">
+            <text>{{zh ? '关联产品' : 'Associated products'}}</text>
+            <text wx:if="{{item.total != null}}" class="company-products-count">{{item.total}}</text>
+          </view>
+          <feedback loading="{{item.loading || item.previewPending}}" error="{{item.error}}" empty="{{!item.loading && !item.previewPending && !item.error && !item.rows.length}}" empty-text="{{zh ? '该申请暂无关联产品' : 'No products for this application'}}" retryable="{{false}}"/>
+          <button wx:if="{{item.error}}" class="secondary company-action" data-index="{{index}}" bindtap="retryScopes">{{labels.retry}}</button>
+          <button wx:for="{{item.rows}}" wx:for-item="scope" wx:for-index="scopeIndex" wx:key="scopeIndex" class="company-product" data-hs="{{scope.hs_code}}" data-ciq="{{scope.ciq_code}}" bindtap="openProduct">
+            <view class="company-product-copy">
+              <view class="company-product-name">{{scope.nameText || scope.hs_code + ' · ' + scope.ciq_code}}</view>
+              <view class="company-label code">HS {{scope.hs_code}} · CIQ {{scope.ciq_code}}</view>
+            </view>
+            <text class="company-chevron" aria-hidden="true">›</text>
+          </button>
+          <button wx:if="{{item.total > item.rows.length && !item.loading && !item.previewPending && !item.error}}" class="company-product company-product-more" data-application="{{item.app_seq_no}}" bindtap="openProductList">
+            {{zh ? '查看全部产品' : 'View all products'}} <text class="company-chevron" aria-hidden="true">›</text>
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <view id="profile-events" class="company-section">
+      <view class="company-section-title" role="heading">{{zh ? '周度动态' : 'Weekly changes'}}</view>
+      <view wx:if="{{eventWeek || eventTotal > 0}}" class="company-event-scope">
+        <text class="company-event-period">{{eventWeekText || (zh ? '最近动态' : 'Recent changes')}}</text>
+        <button class="company-events-link" bindtap="openCompanyEvents">
+          {{zh ? '查看全部动态' : 'View all changes'}} <text class="company-chevron" aria-hidden="true">›</text>
+        </button>
+      </view>
+      <feedback loading="{{eventLoading && !events.length}}" error="{{!events.length ? eventError : ''}}" empty="{{!eventLoading && !eventError && !events.length}}" empty-text="{{labels.noEvents}}" bind:retry="retryEvents"/>
+      <event-card wx:for="{{events}}" wx:key="event_id" event="{{item}}" context="{{context}}" country="{{country || ''}}" company-history="{{true}}" detail-history="{{true}}" show-week="{{!eventWeek && (index === 0 || item.week_id !== events[index - 1].week_id)}}"/>
+      <feedback wx:if="{{events.length}}" error="{{eventError}}" bind:retry="retryEvents"/>
+    </view>
+
+    <view class="company-section">
+      <view class="company-section-title" role="heading">{{zh ? '出现时间（全局）' : 'Recorded history (global)'}}</view>
+      <view class="company-history-row"><text>{{zh ? '首次出现' : 'First seen'}}</text><text>{{profile.firstText}}</text></view>
+      <view class="company-history-row"><text>{{zh ? '末次出现' : 'Last seen'}}</text><text>{{profile.lastText}}</text></view>
+    </view>
+  </view>
+</template>

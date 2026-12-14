@@ -1,0 +1,36 @@
+<view style="background:#752525;color:white;text-align:center;padding:8rpx;font-size:24rpx">演示版 · 虚构数据 / Fictional data</view>
+<view class="page guide-page" style="--font-scale:{{fontScale || 1}}">
+  <view class="guide-intro">
+    <view class="guide-scope">{{zh ? '牛肉 · 猪肉 · 羊肉' : 'Beef · Pork · Lamb'}}</view>
+    <view class="guide-title" role="heading">{{zh ? '数据来源与统计口径' : 'Sources and definitions'}}</view>
+    <view class="guide-lead">{{zh ? '按周对比海关总署公开注册名录，记录境外生产企业的准入变化。' : 'We track changes in market access for overseas producers by comparing GACC’s public registers week by week.'}}</view>
+  </view>
+
+  <view class="guide-section-label" role="heading">{{zh ? '阅读主题' : 'Topics'}}</view>
+  <view class="guide-topics">
+    <view wx:for="{{sections}}" wx:key="id" class="guide-topic">
+      <button class="guide-toggle guide-topic-title {{expanded[item.id] ? 'is-open' : ''}}" aria-expanded="{{expanded[item.id] || false}}" data-id="{{item.id}}" bindtap="toggleSection">
+        <text>{{item.title}}</text>
+        <view class="guide-chevron motion-chevron {{expanded[item.id] ? 'is-open' : ''}}" aria-hidden="true"/>
+      </button>
+      <view class="motion-panel {{expanded[item.id] ? 'motion-panel-open' : ''}}" aria-hidden="{{!expanded[item.id]}}">
+      <view class="guide-topic-body">
+          <text class="guide-paragraph" selectable>{{item.body}}</text>
+          <view wx:if="{{item.id === 'events'}}" class="guide-example">
+            <view class="guide-small-label">{{zh ? '示例' : 'Example'}}</view>
+            <view>{{zh ? '同一家企业本周更改注册地址，同时新增一种注册产品，合计为 1 条企业周事件。' : 'One company changes its registered address and adds a product in the same week. This counts as one company-week event.'}}</view>
+          </view>
+          <view wx:elif="{{item.id === 'counts'}}" class="guide-example">
+            <view class="guide-small-label">{{zh ? '示例 · 假设最新数据为第 35 周' : 'Example · latest data is from week 35'}}</view>
+            <view class="guide-five-weeks">
+              <text wx:for="{{[31,32,33,34,35]}}" wx:for-item="week" wx:key="*this" class="guide-week {{week === 35 ? 'guide-week-latest' : ''}}">W{{week}}</text>
+            </view>
+            <view>{{zh ? '第 31 至 35 周都纳入统计。中间缺采也不会往前补一周。' : 'The window covers weeks 31 through 35. A missing week does not extend the window.'}}</view>
+          </view>
+          <view wx:if="{{item.note}}" class="guide-note">{{item.note}}</view>
+          <view wx:if="{{item.id === 'events'}}" class="guide-note">{{zh ? '周报的日期区间表示实际比较的两次采集之间的范围。本期只有首份快照时，标为「基线采集」。' : 'Report dates show the interval between the snapshots compared. When only the first snapshot is available, the report shows the baseline capture date.'}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

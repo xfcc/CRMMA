@@ -1,0 +1,44 @@
+<template name="product-links">
+  <view class="event-codes">
+    <button class="event-code" style="width:auto;margin:0;flex:none" data-hs="{{hs}}" bindtap="hs">HS {{hs}}</button>
+    <button wx:for="{{ciqs}}" wx:key="*this" wx:for-item="code" class="event-code" style="width:auto;margin:0;flex:none" data-hs="{{hs}}" data-ciq="{{code}}" bindtap="product">CIQ {{code}}</button>
+  </view>
+</template>
+<template name="scope-list">
+  <view wx:if="{{items.length}}" class="event-change-group">
+    <view class="event-group-title">{{heading}} <text class="event-meta">{{items.length}}</text></view>
+    <view wx:for="{{items}}" wx:key="index" class="event-change">
+      <view>{{item.name}}</view>
+      <view wx:if="{{item.ciqCodeName && item.ciqCodeName !== item.name}}" class="event-meta">{{item.ciqCodeName}}</view>
+      <view wx:if="{{item.applicationNo}}" class="event-meta">{{labels.application}} {{item.applicationNo}}</view>
+      <template is="product-links" data="{{hs:item.hsCode, ciqs:[item.ciqCode]}}"/>
+    </view>
+  </view>
+</template>
+<button wx:if="{{display.event_id && !companyHistory}}" class="event-row" style="width:100%;margin:0" hover-class="event-row-pressed" hover-start-time="{{0}}" hover-stay-time="{{75}}" bindtap="company">
+  <view class="event-row-content">
+    <view class="event-title">{{display.enterprise_name || display.reg_co}}</view>
+    <view class="event-summary">{{display.mobileSummary}}</view>
+    <view class="event-meta">{{display.scopeText}}<text wx:if="{{!inWeekly}}"> · {{display.weekText}}</text></view>
+  </view>
+  <view class="event-arrow" aria-hidden="true"/>
+</button>
+<view wx:elif="{{display.event_id}}" class="event-history {{detailHistory ? 'detail-history' : ''}}">
+  <view wx:if="{{showWeek}}" class="event-meta {{detailHistory ? 'detail-event-week' : ''}}">{{display.weekText}}</view>
+  <button wx:if="{{showCompany}}" class="event-row" style="width:100%;margin:0" bindtap="company"><text class="event-title">{{display.enterprise_name || display.reg_co}}</text><view class="event-arrow" aria-hidden="true"/></button>
+  <view class="event-summary">{{display.mobileSummary}}</view>
+  <view wx:if="{{display.hasDetails}}" class="event-details">
+    <view wx:if="{{display.previousText}}" class="event-comparison event-meta">{{display.previousText}} → {{display.weekText}}</view>
+    <view wx:if="{{display.fields.length}}" class="event-change-group">
+      <view class="event-group-title">{{display.fieldHeading}} <text class="event-meta">{{display.fieldCount}}</text></view>
+      <view wx:for="{{display.fields}}" wx:key="index" class="event-change">
+        <view class="event-field-label">{{item.label}}</view>
+        <view wx:if="{{item.applicationNo}}" class="event-meta">{{display.application}} {{item.applicationNo}}</view>
+        <view><text class="event-old">{{item.oldValue || '—'}}</text><text class="event-change-arrow"> → </text>{{item.newValue || '—'}}</view>
+        <template wx:if="{{item.ciqs.length}}" is="product-links" data="{{hs:item.product.hsCode, ciqs:item.ciqs}}"/>
+      </view>
+    </view>
+    <template is="scope-list" data="{{items:display.added, heading:display.addedHeading, labels:display}}"/>
+    <template is="scope-list" data="{{items:display.removed, heading:display.removedHeading, labels:display}}"/>
+  </view>
+</view>

@@ -1,0 +1,55 @@
+.product-detail { --product-pad: 26rpx; }
+.product-overview {
+  padding: var(--product-pad); border: 1rpx solid var(--line); border-top: 5rpx solid var(--primary);
+  border-radius: 20rpx; background: var(--surface);
+}
+.product-context { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4rpx 12rpx; color: var(--muted); font-size: calc(24rpx * var(--font-scale, 1)); }
+.product-context-divider { color: var(--primary); }
+.product-name {
+  margin: 12rpx 0 14rpx; color: var(--ink); font-size: calc(43rpx * var(--font-scale, 1));
+  font-weight: 700; line-height: 1.32; overflow-wrap: anywhere;
+}
+.product-codes { display: flex; flex-wrap: wrap; align-items: center; gap: 10rpx; }
+.product-code, button.product-code {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10rpx; width: auto; max-width: 100%;
+  box-sizing: border-box; margin: 0; padding: 8rpx 15rpx; border: 1rpx solid var(--line); border-radius: 9rpx;
+  background: var(--tone); color: var(--ink); font-size: calc(25rpx * var(--font-scale, 1));
+  font-variant-numeric: tabular-nums; text-align: left; line-height: 1.35; overflow-wrap: anywhere;
+}
+button.product-code-link { min-height: 44px; background: var(--surface); color: var(--primary); }
+.product-code-prefix { color: var(--muted); font-size: .85em; font-weight: 650; }
+.product-metrics { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 22rpx; border-top: 1rpx solid var(--line); }
+.product-metric { min-width: 0; padding-top: 15rpx; }
+.product-metric + .product-metric { padding-left: 22rpx; border-left: 1rpx solid var(--line); }
+.product-metric-value { color: var(--ink); font-size: calc(39rpx * var(--font-scale, 1)); font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.2; overflow-wrap: anywhere; }
+.product-meta { color: var(--muted); font-size: calc(24rpx * var(--font-scale, 1)); line-height: 1.45; overflow-wrap: anywhere; }
+.product-actions { display: flex; flex-wrap: wrap; gap: 10rpx; margin-top: 20rpx; }
+button.product-action { width: auto; max-width: 100%; min-height: 44px; margin: 0; padding: 8rpx 18rpx; font-size: calc(25rpx * var(--font-scale, 1)); }
+.product-section { margin-top: 32rpx; }
+.product-section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8rpx 12rpx; margin: 0 0 13rpx; }
+.product-section-title { font-size: calc(32rpx * var(--font-scale, 1)); font-weight: 700; line-height: 1.35; }
+.product-section-count { color: var(--muted); font-size: calc(24rpx * var(--font-scale, 1)); font-variant-numeric: tabular-nums; }
+.product-list { overflow: hidden; border: 1rpx solid var(--line); border-radius: 16rpx; background: var(--surface); }
+button.product-result, button.product-list-more {
+  box-sizing: border-box; width: 100%; min-height: 44px; margin: 0;
+  display: flex; justify-content: space-between; align-items: center; gap: 12rpx;
+  padding: 16rpx var(--product-pad); border-radius: 0; background: transparent; text-align: left; color: var(--ink);
+}
+button.product-result + button.product-result, button.product-list-more { border-top: 1rpx solid var(--line); }
+button.product-list-more { color: var(--primary); font-size: calc(26rpx * var(--font-scale, 1)); }
+button.product-result:active, button.product-list-more:active { background: var(--tone); opacity: 1; }
+.product-result-copy { flex: 1; min-width: 0; }
+.product-result-name { margin-bottom: 4rpx; font-weight: 650; overflow-wrap: anywhere; }
+.product-chevron { flex: none; color: var(--primary); font-size: 1.3em; line-height: 1; }
+button.product-more-events { width: 100%; min-height: 44px; margin: 16rpx 0 0; }
+.product-names-scope { margin-bottom: 12rpx; }
+.product-name-record { padding: 14rpx var(--product-pad); overflow-wrap: anywhere; }
+.product-name-record + .product-name-record { border-top: 1rpx solid var(--line); }
+.product-date-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4rpx 12rpx; padding: 12rpx 0; border-bottom: 1rpx solid var(--line); font-size: calc(26rpx * var(--font-scale, 1)); }
+.product-date-row text:first-child { color: var(--muted); }
+.product-date-row text:last-child { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 360px) {
+  .product-detail { --product-pad: 19rpx; }
+  .product-name { font-size: calc(40rpx * var(--font-scale, 1)); }
+}

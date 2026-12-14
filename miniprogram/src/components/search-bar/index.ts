@@ -1,0 +1,12 @@
+Component({
+  properties:{value:String,appliedValue:String,placeholder:String,searchText:String,clearText:String},
+  methods:{
+    input(event:WechatMiniprogram.Input){this.triggerEvent('input',{value:event.detail.value});},
+    submit(event:WechatMiniprogram.InputConfirm){this.triggerEvent('submit',{value:event.detail.value.trim()});},
+    search(){
+      wx.hideKeyboard?.({fail:()=>{}});
+      this.triggerEvent('submit',{value:this.data.value.trim()});
+    },
+    clear(){this.triggerEvent('clear');},
+  },
+});

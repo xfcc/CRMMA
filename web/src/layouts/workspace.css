@@ -1,0 +1,13 @@
+.workspace-market-cover{padding:24px;background:var(--market-beef-surface)}
+.workspace-market-cover>div{display:flex;justify-content:space-between;align-items:center;font:11px ui-monospace,monospace;letter-spacing:.1em;color:var(--foreground)}
+.workspace-market-cover em{display:block;font:italic 52px/1.2 Georgia,serif;margin:24px 0 10px;color:var(--market-beef)}
+.workspace-market-cover h2{font-size:22px;font-weight:550;letter-spacing:.08em}
+.workspace-market-cover>p{font-size:12px;margin-top:12px;color:var(--foreground)}
+ .workspace-market-card--pork{--market-accent:var(--market-pork)}
+.workspace-market-card--pork .workspace-market-cover{background:var(--market-pork-surface)}
+.workspace-market-card--pork .workspace-market-cover em{color:var(--market-pork)}
+ .workspace-market-card--lamb{--market-accent:var(--market-lamb)}
+.workspace-market-card--lamb .workspace-market-cover{background:var(--market-lamb-surface)}
+.workspace-market-card--lamb .workspace-market-cover em{color:var(--market-lamb)}
+
+.workspace-notes>div{border-left:2px solid var(--paper-mark);padding-left:16px}

@@ -1,0 +1,21 @@
+<view style="background:#752525;color:white;text-align:center;padding:8rpx;font-size:24rpx">演示版 · 虚构数据 / Fictional data</view>
+<view wx:if="{{ready}}" class="page" style="--font-scale:{{fontScale || 1}}">
+  <view wx:for="{{fields}}" wx:key="key" class="field">
+    <block wx:if="{{item.choices}}">
+      <view class="field-label">{{item.label}}</view>
+      <radio-group wx:if="{{item.inline}}" class="filter-options" data-key="{{item.key}}" bindchange="select">
+        <label wx:for="{{item.choices}}" wx:for-item="choice" wx:for-index="choiceIndex" wx:key="value" class="filter-option">
+          <text>{{choice.label}}</text><radio value="{{choiceIndex}}" checked="{{choice.checked}}" color="#B64A4A"/>
+        </label>
+      </radio-group>
+      <picker wx:else range="{{item.choices}}" range-key="label" value="{{item.index}}" data-key="{{item.key}}" bindchange="choose">
+        <view class="picker filter-picker"><text>{{item.valueLabel}}</text><text aria-hidden="true">⌄</text></view>
+      </picker>
+    </block>
+    <view wx:else class="row filter-switch"><text>{{item.label}}</text><switch checked="{{item.checked}}" data-key="{{item.key}}" bindchange="choose" color="#B64A4A"/></view>
+  </view>
+  <view class="filter-page-actions">
+    <button class="secondary" disabled="{{!canReset || submitting}}" bindtap="reset">{{labels.reset}}</button>
+    <button bindtap="apply" aria-busy="{{submitting}}" disabled="{{submitting}}">{{dirty ? labels.apply : (zh ? '完成' : 'Done')}}</button>
+  </view>
+</view>

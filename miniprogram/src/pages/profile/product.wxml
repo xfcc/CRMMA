@@ -1,0 +1,96 @@
+<template name="product-detail">
+  <view class="product-detail">
+    <view class="product-overview">
+      <view class="product-context">
+        <text>{{profile.meatText}}</text>
+        <text class="product-context-divider" aria-hidden="true">·</text>
+        <text>{{country || (zh ? '全部国家／地区' : 'All countries / regions')}}</text>
+        <text wx:if="{{!profile.is_current}}" class="tag">{{labels.historic}}</text>
+      </view>
+      <view class="product-name" role="heading">{{profile.nameText || profile.codeText}}</view>
+      <view class="product-codes">
+        <button wx:if="{{profile.dimension === 'ciq'}}" class="product-code product-code-link" bindtap="openHS" aria-label="{{(zh ? '查看所属商品类别 HS ' : 'View parent HS category ') + profile.hsCode}}">
+          <text class="product-code-prefix">HS</text><text>{{profile.hsCode}}</text><text class="product-chevron" aria-hidden="true">›</text>
+        </button>
+        <view wx:else class="product-code"><text class="product-code-prefix">HS</text><text>{{profile.hsCode}}</text></view>
+        <view wx:if="{{profile.ciqCode}}" class="product-code"><text class="product-code-prefix">CIQ</text><text>{{profile.ciqCode}}</text></view>
+      </view>
+      <view class="product-metrics">
+        <view class="product-metric">
+          <view class="product-metric-value">{{profile.company_count == null ? '—' : profile.company_count}}</view>
+          <view class="product-meta">{{labels.related}}</view>
+        </view>
+        <view class="product-metric">
+          <view class="product-metric-value">{{profile.country_count == null ? '—' : profile.country_count}}</view>
+          <view class="product-meta">{{zh ? '覆盖国家／地区' : 'Countries / regions'}}</view>
+        </view>
+      </view>
+      <view wx:if="{{country || !hasPreviousPage}}" class="product-actions">
+        <button wx:if="{{country}}" class="secondary product-action" bindtap="global">{{labels.global}} <text aria-hidden="true">›</text></button>
+        <button wx:if="{{!hasPreviousPage}}" class="secondary product-action" bindtap="back">{{zh ? '查看名录' : 'Browse register'}} <text aria-hidden="true">›</text></button>
+      </view>
+    </view>
+    <view wx:if="{{profile.dimension === 'hs'}}" class="product-section">
+      <view class="product-section-head">
+        <view class="product-section-title" role="heading">{{zh ? '具体产品' : 'Products'}}</view>
+        <text wx:if="{{!productsError && !productsLoading}}" class="product-section-count">{{productsTotal}}</text>
+      </view>
+      <feedback loading="{{productsLoading}}" error="{{productsError}}" empty="{{!productsLoading && !productsError && !products.length}}" bind:retry="loadProducts"/>
+      <view wx:if="{{products.length}}" class="product-list">
+        <button wx:for="{{products}}" wx:key="category_key" class="product-result" data-key="{{item.category_key}}" bindtap="openProduct">
+          <view class="product-result-copy">
+            <view class="product-result-name">{{item.nameText || item.codeText}}</view>
+            <view class="product-meta code">{{item.codeText}}</view>
+          </view>
+          <text class="product-chevron" aria-hidden="true">›</text>
+        </button>
+        <button wx:if="{{productsTotal > products.length && !productsLoading}}" class="product-list-more" bindtap="openProductList">{{zh ? '查看全部产品' : 'View all products'}} <text aria-hidden="true">›</text></button>
+      </view>
+    </view>
+    <view class="product-section">
+      <view class="product-section-head">
+        <view class="product-section-title" role="heading">{{labels.related}}</view>
+      </view>
+      <feedback loading="{{relatedLoading}}" error="{{relatedError}}" empty="{{!relatedLoading && !relatedError && !related.length}}" bind:retry="related"/>
+      <view wx:if="{{related.length}}" class="product-list">
+        <button wx:for="{{related}}" wx:key="company_key" class="product-result" data-key="{{item.company_key}}" bindtap="openCompany">
+          <view class="product-result-copy">
+            <view class="product-result-name">{{item.enterprise_name || item.reg_co}}</view>
+            <view class="product-meta">{{item.country_name || item.country_code}} · <text class="code">{{item.reg_co}}</text></view>
+          </view>
+          <text class="product-chevron" aria-hidden="true">›</text>
+        </button>
+        <button wx:if="{{relatedTotal > 0 && !relatedLoading}}" class="product-list-more" bindtap="openCompanyList">{{relatedTotal > related.length ? (zh ? '查看全部企业' : 'View all companies') : (zh ? '查看关联企业' : 'View associated companies')}} <text aria-hidden="true">›</text></button>
+      </view>
+    </view>
+    <view id="profile-events" class="product-section">
+      <view class="product-section-head">
+        <view class="product-section-title" role="heading">{{zh ? '周度动态' : 'Weekly changes'}}</view>
+      </view>
+      <feedback loading="{{eventLoading && !events.length}}" error="{{!events.length ? eventError : ''}}" empty="{{!eventLoading && !eventError && !events.length}}" empty-text="{{labels.noEvents}}" bind:retry="retryEvents"/>
+      <event-card wx:for="{{events}}" wx:key="event_id" event="{{item}}" context="{{context}}" country="{{country || ''}}" company-history="{{true}}" show-company="{{true}}" detail-history="{{true}}" show-week="{{index === 0 || item.week_id !== events[index - 1].week_id}}"/>
+      <feedback wx:if="{{events.length}}" error="{{eventError}}" bind:retry="retryEvents"/>
+      <button wx:if="{{!eventError && events.length < eventTotal}}" class="secondary product-more-events" bindtap="moreEvents" aria-busy="{{eventLoading}}" disabled="{{eventLoading}}">{{eventLoading ? labels.loading : (zh ? '加载更多动态' : 'Load more changes')}}</button>
+    </view>
+    <view class="product-section">
+      <view class="product-section-head">
+        <view class="product-section-title" role="heading">{{labels.names}}</view>
+      </view>
+      <view class="product-meta product-names-scope">{{country ? (zh ? '该国家／地区的原始名称' : 'Source names in this country or region') : (zh ? '全局末次可见原文' : 'Global last-visible source names')}}</view>
+      <feedback loading="{{namesLoading}}" error="{{namesError}}" empty="{{!namesLoading && !namesError && !names.length}}" bind:retry="loadNames"/>
+      <view wx:if="{{names.length}}" class="product-list">
+        <view wx:for="{{names}}" wx:key="name" class="product-name-record">
+          <text selectable>{{item.name}}</text>
+          <view wx:if="{{item.company_count != null}}" class="product-meta">{{labels.related}} {{item.company_count}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="product-section">
+      <view class="product-section-head">
+        <view class="product-section-title" role="heading">{{zh ? '出现时间（全局）' : 'Recorded history (global)'}}</view>
+      </view>
+      <view class="product-date-row"><text>{{zh ? '首次出现' : 'First seen'}}</text><text>{{profile.firstText}}</text></view>
+      <view class="product-date-row"><text>{{zh ? '末次出现' : 'Last seen'}}</text><text>{{profile.lastText}}</text></view>
+    </view>
+  </view>
+</template>

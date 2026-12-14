@@ -1,0 +1,8 @@
+<view style="background:#752525;color:white;text-align:center;padding:8rpx;font-size:24rpx">演示版 · 虚构数据 / Fictional data</view>
+<import src="./product.wxml"/>
+<import src="./company.wxml"/>
+<view class="page profile-page" style="--font-scale:{{fontScale || 1}}"><feedback loading="{{loading && !profile}}" error="{{error}}" cached="{{cached}}" empty="{{!loading && !error && !profile}}" bind:retry="load"/>
+  <template wx:if="{{profile && kind === 'category'}}" is="product-detail" data="{{profile, country, hasPreviousPage, zh, labels, context, names, namesLoading, namesError, related, relatedTotal, relatedLoading, relatedError, products, productsTotal, productsLoading, productsError, events, eventTotal, eventLoading, eventError}}"/>
+  <template wx:elif="{{profile}}" is="company-detail" data="{{profile, country, hasPreviousPage, zh, labels, context, applications, applicationLoading, applicationError, events, eventWeek, eventWeekText, eventTotal, eventLoading, eventError}}"/>
+  <view class="source">{{labels.source}}<view>{{labels.boundary}}</view></view>
+</view>

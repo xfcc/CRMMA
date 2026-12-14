@@ -1,0 +1,2 @@
+@import "./product.wxss";
+@import "./company.wxss";

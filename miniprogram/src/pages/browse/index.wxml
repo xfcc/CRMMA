@@ -1,0 +1,61 @@
+<view style="background:#752525;color:white;text-align:center;padding:8rpx;font-size:24rpx">演示版 · 虚构数据 / Fictional data</view>
+<view class="page {{catalog ? 'catalog-page' : ''}}" style="--font-scale:{{fontScale || 1}}"><view wx:if="{{catalog}}" class="catalog-hero">
+  <image class="catalog-hero-art" src="/assets/catalog/pasture-header.jpg" mode="aspectFill" aria-hidden="true"/>
+  <view class="catalog-hero-copy">
+    <view class="title" role="heading">{{header}}</view>
+    <view class="catalog-hero-note">{{historical ? (zh ? '当前名录已无企业，以下为历史事件' : 'No companies in the current register. Showing past events.') : countryCatalog ? (zh ? '按肉类查看当前准入企业' : 'Browse registered companies by meat') : (zh ? '当前进口准入名录' : 'Current import access register')}}</view>
+  </view>
+</view>
+<view wx:else class="title">{{header}}</view><view wx:if="{{!catalog}}" class="muted">{{zh ? '事件展示历史周度变化；企业和分类展示当前名录。' : 'Events show weekly history; companies and categories show current registers.'}}</view>
+<view wx:if="{{summary && !catalog}}" class="card metric-grid browse-metrics"><view><view class="muted">{{labels.records}}</view><view class="number">{{summary.company_count}}</view></view><view><view class="muted">{{labels.changes}}</view><view class="number">{{summary.recent_event_count}}</view></view><view><view class="muted">{{labels.products}}</view><view class="number">{{summary.ciq_category_count}}</view></view><view><view class="muted">{{labels.hs}}</view><view class="number">{{summary.hs_category_count}}</view></view></view>
+<view wx:if="{{!countryCatalog || countryMeats.length}}" class="{{catalog ? 'catalog-toolbar' : ''}}">
+  <view wx:if="{{countryCatalog}}" class="tabs catalog-tabs country-catalog-tabs">
+    <button wx:for="{{meatOptions}}" wx:key="value" class="tab {{countryMeat === item.value ? 'active' : ''}}" aria-label="{{countryMeat === item.value ? (zh ? '当前肉类：' : 'Current meat: ') + item.label : item.label}}" data-meat="{{item.value}}" bindtap="selectCountryMeat">{{item.label}}</button>
+  </view>
+  <view wx:else class="tabs {{catalog ? 'catalog-tabs' : ''}}"><button wx:for="{{catalog ? ['categories','companies'] : ['events','companies','categories']}}" wx:key="*this" class="tab {{section === item ? 'active' : ''}}" aria-label="{{section === item ? (zh ? '当前栏目：' : 'Current section: ') + (catalog && item === 'categories' ? (zh ? '产品' : 'Products') : labels[item]) : (catalog && item === 'categories' ? (zh ? '产品' : 'Products') : labels[item])}}" data-section="{{item}}" bindtap="section">{{catalog && item === 'categories' ? (zh ? '产品' : 'Products') : labels[item]}}</button></view>
+  <view class="query-tools"><view wx:if="{{!catalog}}" class="wrap"><text wx:for="{{tags}}" wx:key="key" class="tag">{{item.label}}</text></view><view class="query-actions"><button wx:if="{{section !== 'events'}}" class="query-action" style="width:44px;margin:0" aria-label="{{labels.search}}" bindtap="openSearchPage"><view class="query-icon query-icon-search" aria-hidden="true"/></button><button class="query-action" style="width:44px;margin:0" aria-label="{{labels.filter}}" disabled="{{regionPending || filterTarget !== null || (countryCatalog && scope.country === 'AUS' && loading && !hasResult)}}" bindtap="openFilterPage"><view class="query-icon query-icon-filter" aria-hidden="true"/></button></view></view>
+</view>
+<view wx:if="{{(!countryCatalog || countryMeats.length) && (section === 'companies' || (catalog && (hasResult || tags.length)))}}" class="catalog-list-heading {{section === 'companies' ? 'company-list-heading' : ''}}">
+  <view class="catalog-count">
+    <text wx:if="{{hasResult}}">{{zh ? '共 ' + total + ' 条记录' : total + ' records'}}</text>
+    <block wx:if="{{catalog}}"><text wx:for="{{tags}}" wx:key="key" class="tag">{{item.label}}</text></block>
+    <button wx:if="{{regionText}}" class="region-filter-control" disabled="{{regionPending}}" aria-label="{{labels.clearRegion + ' ' + regionText}}" bindtap="clearRegion">
+      <text class="tag">{{regionText}} <text class="region-filter-close" aria-hidden="true">×</text></text>
+    </button>
+    <text wx:if="{{filterTarget !== null || regionPending}}" class="company-filter-status" role="status" aria-live="polite">{{labels.filteringCompanies}}</text>
+  </view>
+  <button wx:if="{{section === 'companies' && (!countryCatalog || countryMeats.length)}}" class="company-filter-tag {{options.activeOnly ? 'company-filter-tag-selected' : ''}}"
+    disabled="{{regionPending || (loading && !hasResult && filterTarget === null)}}" aria-busy="{{filterTarget !== null}}" aria-label="{{options.activeOnly ? labels.activeOnlyOn : labels.activeOnlyOff}}" bindtap="toggleActiveOnly">
+    <view class="company-filter-tag-body">
+      <view class="company-filter-tag-mark" aria-hidden="true"/>
+      <text>{{labels.activeOnly}}</text>
+    </view>
+  </button>
+</view>
+<feedback wx:if="{{filterError}}" error="{{labels.companyFilterFailed}}" bind:retry="retryCompanyFilter"/>
+<feedback loading="{{loading && !rows.length}}" error="{{!rows.length ? error : ''}}" cached="{{cached}}" empty="{{!loading && !error && !filterError && !rows.length}}" empty-text="{{section === 'events' ? labels.noEvents : (options.region ? labels.noRegionCompanies : options.activeOnly ? labels.noActiveCompanies : '')}}" bind:retry="retry"/>
+<view wx:if="{{hasResult && !catalog && section !== 'companies'}}" class="meta">{{labels.total}} {{total}} {{labels.count}}<view wx:if="{{section === 'categories'}}">{{zh ? '分类内企业去重，不可跨项累加。' : 'Companies are distinct within each classification; do not sum across rows.'}}</view></view>
+<block wx:if="{{section === 'events'}}"><event-card wx:for="{{rows}}" wx:key="event_id" event="{{item}}" context="{{context}}" country="{{options.country || ''}}"/></block>
+<block wx:elif="{{catalog}}">
+  <button wx:for="{{rows}}" wx:key="catalogKey" class="catalog-row" style="width:100%;margin:0 0 14rpx" data-index="{{index}}" bindtap="open">
+    <view class="catalog-row-copy">
+      <view class="record-title">{{item.nameText}}</view>
+      <view wx:if="{{section === 'companies'}}" class="catalog-codes">
+        <text wx:if="{{!countryCatalog}}" class="catalog-code">{{item.country_name || item.country_code}}</text>
+        <text class="catalog-code">{{item.reg_co}}</text>
+      </view>
+      <view wx:else class="catalog-codes">
+        <text class="catalog-code">{{item.hsText || item.codeText}}</text>
+        <text wx:if="{{item.ciqText}}" class="catalog-code">{{item.ciqText}}</text>
+      </view>
+      <view class="catalog-row-facts">
+        <text wx:if="{{section === 'companies' && item.status_name}}">{{item.status_name}}</text>
+        <view class="catalog-fact"><view class="catalog-icon catalog-icon-record" aria-hidden="true"/><text class="number">{{section === 'companies' ? item.scope_count : item.company_count}}</text><text>{{section === 'companies' ? (zh ? '项注册范围' : 'scopes') : (zh ? '家关联企业' : 'companies')}}</text></view>
+        <view class="catalog-fact"><view class="catalog-icon catalog-icon-clock" aria-hidden="true"/><text>{{item.recent_event_count === 0 ? (zh ? '近 5 周无事件' : 'No events in 5 weeks') : (zh ? '近 5 周事件 ' : '5-week events ') + (item.recent_event_count == null ? '—' : item.recent_event_count)}}</text></view>
+      </view>
+    </view>
+    <text class="country-arrow" aria-hidden="true">›</text>
+  </button>
+</block>
+<block wx:else><view wx:for="{{rows}}" wx:key="index" class="record" data-index="{{index}}" bindtap="open"><view class="wrap"><text class="tag">{{item.meatText}}</text><text wx:if="{{section === 'companies'}}" class="tag">{{item.country_name || item.country_code}}</text></view><view class="row" style="margin-top:12rpx"><view class="record-title">{{item.nameText}}</view><text class="country-arrow" aria-hidden="true">→</text></view><block wx:if="{{section === 'companies'}}"><view class="meta code">{{zh ? '注册编号' : 'Registration no.'}} {{item.reg_co}}</view><view class="row meta"><text>{{item.status_name || '—'}}</text><text>{{labels.scopes}} {{item.scope_count}}</text></view></block><block wx:else><view class="meta code">{{item.codeText}}</view><view class="row meta"><text>{{labels.related}} {{item.company_count}}</text><text>{{labels.country}} {{item.country_count}}</text></view><view class="meta">{{zh ? '最近范围变动' : 'Latest scope change'}} · {{item.weekText}}</view></block></view></block>
+<feedback wx:if="{{rows.length}}" loading="{{loading && section !== 'events'}}" error="{{error}}" bind:retry="retry"/><button wx:if="{{(!catalog || historical) && !error && section === 'events' && rows.length < total}}" class="secondary" bindtap="more" loading="{{loading}}" disabled="{{loading}}">{{labels.more}}</button><view wx:if="{{catalog && hasResult && !loading && !error && rows.length}}" class="catalog-end meta">{{rows.length < total ? (zh ? '继续下滑加载' : 'Scroll for more') : (zh ? '已显示全部记录' : 'All records shown')}}</view><view wx:if="{{!catalog && section !== 'events' && hasResult && total}}" class="pager"><button class="secondary small-button" bindtap="prev" disabled="{{loading || options.page <= 1}}">{{labels.prev}}</button><text>{{options.page}} / {{pageCount}}</text><button class="secondary small-button" bindtap="next" disabled="{{loading || options.page * 30 >= total}}">{{labels.next}}</button></view></view>

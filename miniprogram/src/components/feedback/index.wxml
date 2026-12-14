@@ -1,0 +1,5 @@
+<view wx:if="{{cached}}" class="notice">{{labels.cache}}</view>
+<view wx:if="{{loading || error || empty}}" class="feedback" role="status" aria-live="polite">
+  <text>{{loading ? labels.loading : (error || emptyText || labels.empty)}}</text>
+  <button wx:if="{{!loading && error && retryable}}" class="secondary retry-button" bindtap="retry">{{labels.retry}}</button>
+</view>

@@ -1,0 +1,86 @@
+.company-detail { --company-pad: 26rpx; }
+.company-overview, .company-registration {
+  padding: var(--company-pad); border: 1rpx solid var(--line); border-radius: 20rpx; background: var(--surface);
+}
+.company-overview { border-top: 5rpx solid var(--primary); }
+.company-context, .company-overview-status {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6rpx 12rpx;
+}
+.company-context, .company-label {
+  color: var(--muted); font-size: calc(24rpx * var(--font-scale, 1)); line-height: 1.45; overflow-wrap: anywhere;
+}
+.company-separator { color: var(--primary); }
+.company-name {
+  margin: 12rpx 0 15rpx; font-size: calc(43rpx * var(--font-scale, 1)); font-weight: 700;
+  line-height: 1.28; overflow-wrap: anywhere;
+}
+.company-overview-status { align-items: center; }
+.company-status {
+  display: inline-flex; align-items: center; max-width: 100%; padding: 3rpx 12rpx; border-radius: 8rpx;
+  background: var(--accent); color: var(--primary); font-size: calc(25rpx * var(--font-scale, 1)); font-weight: 650; overflow-wrap: anywhere;
+}
+.company-identity, .company-application-details {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13rpx 18rpx;
+  margin-top: 20rpx; padding-top: 16rpx; border-top: 1rpx solid var(--line);
+}
+.company-field { min-width: 0; }
+.company-field-wide { grid-column: 1 / -1; }
+.company-value {
+  display: block; margin-top: 3rpx; font-size: calc(27rpx * var(--font-scale, 1));
+  line-height: 1.5; overflow-wrap: anywhere;
+}
+.company-overview .code, .company-registration-id .code { font-weight: 650; }
+.company-browse-return { margin-top: 20rpx; }
+button.company-action {
+  width: auto; max-width: 100%; min-height: 44px; margin: 0; padding: 8rpx 14rpx;
+  font-size: calc(25rpx * var(--font-scale, 1));
+}
+.company-section { margin-top: 32rpx; }
+.company-section-title { margin-bottom: 13rpx; font-size: calc(32rpx * var(--font-scale, 1)); font-weight: 700; line-height: 1.35; }
+.company-registration + .company-registration { margin-top: 16rpx; }
+.company-registration-header {
+  display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 6rpx 12rpx;
+}
+.company-registration-id { flex: 1; min-width: 0; }
+.company-date, .company-history-row text:last-child { font-variant-numeric: tabular-nums; }
+.company-products { margin-top: 19rpx; border-top: 1rpx solid var(--line); }
+.company-products-heading {
+  display: flex; flex-wrap: wrap; gap: 12rpx; align-items: baseline; padding: 15rpx 0 9rpx;
+  font-size: calc(27rpx * var(--font-scale, 1)); font-weight: 650;
+}
+.company-products-count { color: var(--muted); font-size: .89em; font-variant-numeric: tabular-nums; }
+button.company-product {
+  width: 100%; margin: 0; min-height: 44px; padding: 13rpx 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 10rpx;
+  border: 0; border-radius: 0; border-top: 1rpx solid var(--line); background: transparent; color: var(--ink); text-align: left;
+}
+.company-product-copy { flex: 1; min-width: 0; }
+.company-product-name { margin-bottom: 3rpx; font-size: calc(27rpx * var(--font-scale, 1)); font-weight: 650; }
+.company-chevron { color: var(--primary); flex: none; font-size: 1.3em; line-height: 1; }
+button.company-product-more { color: var(--primary); padding-bottom: 0; }
+button.company-product:active { background: var(--tone); opacity: 1; }
+.company-event-scope {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  column-gap: 16rpx; margin-bottom: 14rpx; border-bottom: 1rpx solid var(--line);
+}
+.company-event-period {
+  flex: 1 0 auto; max-width: 100%; padding: 6rpx 0; overflow-wrap: anywhere;
+  color: var(--muted); font-size: calc(25rpx * var(--font-scale, 1)); line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+button.company-events-link {
+  width: auto; max-width: 100%; min-height: 44px; margin: 0 0 0 auto; padding: 4rpx 0 4rpx 12rpx;
+  border: 0; background: transparent; color: var(--primary); text-align: right;
+  font-size: calc(25rpx * var(--font-scale, 1)); font-weight: 650; line-height: 1.4;
+}
+button.company-events-link:active { background: var(--tone); }
+.company-history-row {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4rpx 12rpx;
+  padding: 12rpx 0; border-bottom: 1rpx solid var(--line); font-size: calc(26rpx * var(--font-scale, 1));
+}
+.company-history-row text:first-child { color: var(--muted); }
+
+@media (max-width: 360px) {
+  .company-detail { --company-pad: 19rpx; }
+  .company-name { font-size: calc(39rpx * var(--font-scale, 1)); }
+}

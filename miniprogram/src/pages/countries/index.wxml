@@ -1,0 +1,30 @@
+<view style="background:#752525;color:white;text-align:center;padding:8rpx;font-size:24rpx">演示版 · 虚构数据 / Fictional data</view>
+<view class="page country-directory" style="--font-scale:{{fontScale || 1}}">
+  <view class="query-tools">
+    <view class="title">{{zh ? '国家／地区' : 'Countries / regions'}}</view>
+    <view class="query-actions">
+      <button class="query-action" style="width:44px;margin:0" aria-label="{{labels.search}}" bindtap="openSearchPage"><view class="query-icon query-icon-search" aria-hidden="true"/></button>
+      <button class="query-action" style="width:44px;margin:0" aria-label="{{labels.filter}}" bindtap="openFilterPage"><view class="query-icon query-icon-filter" aria-hidden="true"/></button>
+    </view>
+  </view>
+  <view class="meta country-intro">{{zh ? '选择国家或地区，按肉类查看准入企业。' : 'Choose a country or region to browse companies by meat.'}}</view>
+  <feedback loading="{{loading && !rows.length}}" error="{{error}}" cached="{{cached}}" empty="{{!loading && !error && !rows.length}}" bind:retry="load"/>
+  <view wx:if="{{!loading && !error}}" class="country-list-heading">
+    <text>{{zh ? '共 ' + rows.length + ' 个国家／地区' : rows.length + ' countries / regions'}}</text>
+    <text wx:if="{{history}}" class="tag">{{labels.history}}</text>
+  </view>
+  <button wx:for="{{rows}}" wx:key="country_code" class="country-row" style="width:100%;margin:0 0 14rpx" data-country="{{item.country_code}}" data-name="{{item.country_name}}" bindtap="open">
+    <text wx:if="{{item.flagEmoji}}" class="country-flag" aria-hidden="true">{{item.flagEmoji}}</text>
+    <view class="country-copy">
+      <view class="country-identity">
+        <view class="record-title">{{item.country_name || item.country_code}}</view>
+        <text class="country-code code">{{item.country_code}}</text>
+        <text wx:if="{{!item.is_current}}" class="tag">{{labels.historic}}</text>
+      </view>
+      <view wx:if="{{item.companyCounts.length}}" class="country-stats">
+        <text wx:for="{{item.companyCounts}}" wx:for-item="stat" wx:key="key">{{stat.label}} <text class="number">{{stat.count}}</text></text>
+      </view>
+    </view>
+    <text class="country-arrow" aria-hidden="true">›</text>
+  </button>
+</view>

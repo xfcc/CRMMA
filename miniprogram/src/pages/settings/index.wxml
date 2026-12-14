@@ -1,0 +1,15 @@
+<view style="background:#752525;color:white;text-align:center;padding:8rpx;font-size:24rpx">演示版 · 虚构数据 / Fictional data</view>
+<view class="page settings-page" style="--font-scale:{{fontScale || 1}}">
+  <view class="card settings-card">
+    <view class="subtitle" role="heading">{{zh ? '默认语言' : 'Default language'}}</view>
+    <radio-group bindchange="change">
+      <label class="detail-line row"><text>中文</text><radio value="zh" checked="{{selected === 'zh'}}" color="#B64A4A"/></label>
+      <label class="detail-line row"><text>English</text><radio value="en" checked="{{selected === 'en'}}" color="#B64A4A"/></label>
+    </radio-group>
+  </view>
+
+  <view class="card settings-card">
+    <view class="subtitle" role="heading">{{zh ? '页面信息' : 'About this app'}}</view>
+    <view>CRMMA Demo</view>
+  </view>
+</view>

@@ -28,7 +28,6 @@
             <view>{{zh ? '第 31 至 35 周都纳入统计。中间缺采也不会往前补一周。' : 'The window covers weeks 31 through 35. A missing week does not extend the window.'}}</view>
           </view>
           <view wx:if="{{item.note}}" class="guide-note">{{item.note}}</view>
-          <view wx:if="{{item.id === 'events'}}" class="guide-note">{{zh ? '周报的日期区间表示实际比较的两次采集之间的范围。本期只有首份快照时，标为「基线采集」。' : 'Report dates show the interval between the snapshots compared. When only the first snapshot is available, the report shows the baseline capture date.'}}</view>
         </view>
       </view>
     </view>

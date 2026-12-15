@@ -1,6 +1,6 @@
 import {meats,meatLabel,formatWeek,eventTypeLabel} from '../shared/domain';
 import {productName,productCodeLabel} from '../shared/product-classification';
-import {language,time,ui} from './language';
+import {language,ui} from './language';
 import {query} from './client';
 import {readCache,storage} from './state';
 import type {CountryOverview} from '../shared/data';
@@ -42,7 +42,7 @@ export function decorate(rows:any[],kind:string){
      meatText:meatLabel(x.register_type,lang),
      nameText:product?productName(x.name||'',lang):x.enterprise_name||x.country_name||x.reg_co||x.country_code,
      codeText:x.dimension==='ciq'?productCodeLabel(x.code):'HS '+x.code,
-     weekText:formatWeek(x.latest_event_week_id,lang),updatedText:time(x.captured_at),
+     weekText:formatWeek(x.latest_event_week_id,lang),
      ...(kind==='countries'?{companyCounts:countryCompanyCounts(x,lang)}:{}),
      periodText:(x.breakdown||[]).map((b:any)=>meatLabel(b.register_type,lang)+' · '+formatWeek(b.week_id,lang)).join(' / '),
      catalogKey:x.company_key||categoryKey,categoryKey,

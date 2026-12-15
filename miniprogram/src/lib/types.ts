@@ -1,6 +1,6 @@
 export type Request = {kind:string;week?:string;before?:string;version?:string;meat?:string;country?:string;key?:string;hs?:string;ciq?:string;page?:number;pageSize?:number;search?:string;sort?:string;dimension?:string;eventType?:string;history?:boolean;activeOnly?:boolean;region?:string;appSeqNo?:string};
-export type Period = {register_type:string;week_id:string;captured_at:string};
-export type Release = {version:string;publishedAt?:string;periods:Period[]};
+export type Period = {register_type:string;week_id:string};
+export type Release = {version:string;periods:Period[]};
 export type Envelope<T=unknown> = {ok:true;release:Release;data:T}|{ok:false;code:string};
 export type Result<T> = {data:T;release:Release;cached:boolean};
 export type Section = 'events'|'companies'|'categories';

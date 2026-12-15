@@ -9,7 +9,6 @@ function marketEvent(overrides: Partial<MarketEvent>): MarketEvent {
     event_id: "event-1",
     week_id: "2026-W27",
     previous_week_id: "2026-W26",
-    captured_at: "2026-07-05T00:00:00Z",
     register_type: "0102",
     country_code: "USA",
     country_name: "美国",

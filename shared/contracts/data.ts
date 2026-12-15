@@ -4,7 +4,6 @@ export type MeatOverview = {
   register_type: string
   register_type_name: string
   latest_week_id: string
-  captured_at: string
   country_count: number
   company_count: number
   ciq_category_count: number
@@ -16,7 +15,6 @@ export type MeatOverview = {
 export type CountryOverview = {
   register_type: string
   week_id: string
-  captured_at: string
   country_code: string
   country_name: string
   company_count: number
@@ -33,7 +31,6 @@ export type MarketEvent = {
   event_id: string
   week_id: string
   previous_week_id: string | null
-  captured_at: string
   register_type: string
   country_code: string
   country_name: string
@@ -50,7 +47,6 @@ export type MarketEvent = {
 export type MarketCompany = {
   register_type: string
   week_id: string
-  captured_at: string
   country_code: string
   country_name: string
   company_key: string
@@ -68,7 +64,6 @@ export type MarketCompany = {
 export type MarketCategory = {
   register_type: string
   week_id: string
-  captured_at: string
   country_code: string
   dimension: Dimension
   code: string
@@ -83,7 +78,6 @@ export type MarketCategory = {
 export type CompanyProfile = {
   company_key: string
   profile_week_id: string
-  captured_at: string
   country_code: string
   country_name: string
   register_type: string

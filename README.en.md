@@ -22,11 +22,11 @@ CRMMA compares each meat category with its most recent available week. If a week
 
 ## 02　Start with the week, then look at each change
 
-In [week 50 of 2026](https://gac2mla.vercel.app/weekly?week=2026-W50), Australia’s beef listings gained **7 company records** covering **79 registered product entries**. No company changes were recorded for pork or lamb that week.
+In [week 49 of 2026](https://gac2mla.vercel.app/weekly?report=2026-W49), Australia’s beef listings gained **7 company records** covering **79 registered product entries**. No company changes were recorded for pork or lamb that week.
 
 Expand the report to see all seven entries and the registrations and products behind each one.
 
-[![Week 50 report with the first Australian beef listing visible](images/weekly.png)](https://gac2mla.vercel.app/weekly?week=2026-W50)
+[![Week 49 report with the first Australian beef listing visible](images/weekly.png)](https://gac2mla.vercel.app/weekly?report=2026-W49)
 
 ## 03　Follow a listing down to the product
 
@@ -58,7 +58,7 @@ Read the latest report, find a producer by country or share a company profile wi
 
 ![WeChat screens showing the weekly report, Australian beef directory and company profile](images/wechat.png)
 
-For the same report, the website shows the calendar week and the Mini Program shows the actual dates of the observations being compared.
+Each Tuesday, both the website and the Mini Program report on the previous Monday through Sunday. The reporting week groups observed changes. Consult the official register for effective dates.
 
 ## 06　Reading the source
 
@@ -70,4 +70,4 @@ Registration records alone cannot establish actual trade, business activity or w
 
 ---
 
-Screenshots show the Chinese interface for week 50 of 2026. The two-snapshot comparison is an illustration from the homepage. The local demo uses fictional data. See the live website or WeChat Mini Program for current records.
+The example is from week 49 of 2026. The home screen shows week 50. The two-snapshot comparison is an illustration from the homepage. The local demo uses fictional data. See the live website or WeChat Mini Program for current records.

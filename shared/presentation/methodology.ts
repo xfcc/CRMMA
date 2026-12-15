@@ -16,12 +16,12 @@ export const methodology = [
     "id": "snapshots",
     "zh": {
       "title": "每周留下一个可比较的版本",
-      "body": "牛肉、猪肉、羊肉分别形成独立时间序列。同一周同一肉类采用序号最高的快照，并检查结构、记录数量和采集错误。不符合规则的快照不会进入展示数据。",
+      "body": "每周二发布上一自然周（周一至周日）的周报。牛肉、猪肉、羊肉分别与上一份有效记录比较。报告周表示变化的统计归属，具体生效日期以海关公布的信息为准。",
       "note": "缺失一周不等于该周没有变化。各肉类的最新数据周可能不同，以信息页标注为准。"
     },
     "en": {
       "title": "A comparable record each week",
-      "body": "Beef, pork and lamb have independent timelines. The highest-sequence snapshot for each meat and week is checked for structure, record counts and collection errors. Invalid snapshots are excluded.",
+      "body": "Each Tuesday we report on the previous Monday through Sunday. Each meat is compared with its last available record. The reporting week groups observed changes. For effective dates, consult the official register.",
       "note": "A missing week does not mean no changes. Each meat may have a different latest data week; consult the information page."
     }
   },
@@ -43,12 +43,12 @@ export const methodology = [
     "zh": {
       "title": "一次周度比较，形成企业事件",
       "body": "每个有效快照与该肉类的上一有效周比较。企业进出名录、申请增减、注册信息与状态、产品范围与源名称的变化，按同一企业同一周合成一条事件。事件列表与近五周统计使用同一口径。",
-      "note": "“注销”属于状态变更；只有注册编号从快照消失，才记为企业移除。事件周是观察到变化的时间，不一定是官方变更的实际日期；移除也不代表企业停止经营。"
+      "note": "“注销”属于状态变更；只有注册编号从快照消失，才记为企业移除。报告周不代表官方变更的确切日期；移除也不代表企业停止经营。"
     },
     "en": {
       "title": "Weekly comparisons become events",
       "body": "Each valid snapshot is compared with the previous valid week for that meat. Registry membership, application, status, product scope and source-name changes are grouped into one event per company per week. The feed and five-week counts use the same definition.",
-      "note": "Cancellation is a status change. Removal means the registration number disappeared from the snapshot, not that the business ceased operating. The observation week is not necessarily the official change date."
+      "note": "Cancellation is a status change. Removal means the registration number disappeared from the snapshot, not that the business ceased operating. The reporting week may differ from the official effective date."
     }
   },
   {

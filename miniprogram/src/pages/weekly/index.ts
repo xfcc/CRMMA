@@ -2,9 +2,8 @@ import {registerPage,listPatch} from '../../lib/native-page';
 import {query,checkedRelease} from '../../lib/client';
 import {language} from '../../lib/language';
 import {errorText} from '../../lib/presentation';
-import {formatWeek} from '../../shared/domain';
-import {archivedCaptureDays} from './archive-capture-days';
-import type {Period,Result} from '../../lib/types';
+import {formatWeek,formatWeekDateRange} from '../../shared/domain';
+import type {Result} from '../../lib/types';
 import type {Language} from '../../shared/domain';
 
 type Report = {
@@ -13,11 +12,6 @@ type Report = {
   body_en?:string|null;
   bodyText?:string;
   event_count:number;
-  comparison_start_at?:string;
-  comparison_end_at?:string;
-  baseline_captured_at?:string;
-  latestCaptureDay?:string;
-  updatedDateText?:string;
   comparisonText?:string;
   weekTitle?:string;
 };
@@ -39,51 +33,11 @@ type Expansion = {open:boolean;eventsOpen:boolean;loading:boolean;error:string;r
 const eventPageSize=10;
 const initialExpansion=():Expansion=>({open:false,eventsOpen:false,loading:false,error:'',rows:[],page:0,total:0});
 
-function chinaDay(timestamp:string|undefined):string|undefined {
-  const time=timestamp?Date.parse(timestamp):NaN;
-  if (!Number.isFinite(time)) return undefined;
-  return new Date(time+8*60*60*1000).toISOString().slice(0,10);
-}
-
-function captureDaysForWeek(week:string,periods:Period[]):string[] {
-  const dates=new Set<string>();
-  for (const period of periods) {
-    if (period.week_id!==week) continue;
-    const day=chinaDay(period.captured_at);
-    if (day) dates.add(day);
-  }
-  return [...dates].sort();
-}
-
-function formatDay(day:string|undefined,lang:Language,includeYear=false):string|undefined {
-  if (!day) return undefined;
-  const date=new Date(day+'T00:00:00Z');
-  if (!Number.isFinite(date.valueOf())) return undefined;
-  return lang==='zh'
-    ? `${includeYear?`${date.getUTCFullYear()}年`:''}${date.getUTCMonth()+1}月${date.getUTCDate()}日`
-    : new Intl.DateTimeFormat('en-GB',{...(includeYear?{year:'numeric'}:{}),month:'short',day:'numeric',timeZone:'UTC'}).format(date);
-}
-
-function formatComparison(row:Report,lang:Language):string|undefined {
-  const hasSourceDates=row.comparison_start_at||row.comparison_end_at||row.baseline_captured_at;
-  const archived=hasSourceDates?undefined:archivedCaptureDays[row.week_id];
-  const start=chinaDay(row.comparison_start_at)??(archived?.[1]?archived[0]:undefined);
-  const end=chinaDay(row.comparison_end_at)??archived?.[1];
-  const baseline=chinaDay(row.baseline_captured_at)??(archived?.length===1?archived[0]:undefined);
-  if (baseline && !start && !end) {
-    const label=formatDay(baseline,lang);
-    return lang==='zh'?`基线采集 · ${label}`:`Baseline collected ${label}`;
-  }
-  if (!start || !end || start>end) return undefined;
-  const crossYear=start.slice(0,4)!==end.slice(0,4);
-  return [formatDay(start,lang,crossYear),formatDay(end,lang,crossYear)].join(lang==='zh'?'至':'–');
-}
-
 function presentReport(row:Report,lang:Language):Report {
   const weekTitle=formatWeek(row.week_id,lang);
   return {...row,weekTitle:lang==='zh'?weekTitle.replace(/ /g,''):weekTitle,
     bodyText:lang==='zh'?row.body:(row.body_en?.trim()||'The English brief is not available yet. You can still view the recorded events.'),
-    updatedDateText:formatDay(row.latestCaptureDay,lang),comparisonText:formatComparison(row,lang)};
+    comparisonText:formatWeekDateRange(row.week_id,lang)??undefined};
 }
 
 registerPage({
@@ -133,10 +87,7 @@ registerPage({
   },
   presentBatch(result:Result<WeeklyPage>,append:boolean,revealLatest:boolean){
     const lang=language();
-    const rows=result.data.rows.map(row=>{
-      const dates=captureDaysForWeek(row.week_id,result.release.periods);
-      return presentReport({...row,latestCaptureDay:dates[dates.length-1]},lang);
-    });
+    const rows=result.data.rows.map(row=>presentReport(row,lang));
     this.setData({zh:lang==='zh',...listPatch(rows,append?this.data.rows.length:0),
       next:result.data.next,version:result.release.version,cached:result.cached,
       ...(append?{}:{expansions:{},motionEventWeek:'',revealLatest:revealLatest&&!this._hidden&&rows.length>0})});

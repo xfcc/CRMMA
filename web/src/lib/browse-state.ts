@@ -41,15 +41,17 @@ export function scopedLink(path:string,params:URLSearchParams) {
  for(const key of ['country','meat','origin','scope','section','page','q','dimension','type','sort','status','history','returnCountry']) {
   const value=params.get(key);if(value)next.set(key,value)
  }
- const week=params.get('week')
- if(params.get('origin')==='weekly'&&week&&/^\d{4}-W\d{2}$/.test(week))next.set('week',week)
+ const key=params.has('report')?'report':'week'
+ const week=params.get(key)
+ if(params.get('origin')==='weekly'&&week&&/^\d{4}-W\d{2}$/.test(week))next.set(key,week)
  return path+(next.size?`?${next}`:'')
 }
 export function returnPath(params:URLSearchParams) {
  const origin=params.get('origin'),scope=params.get('scope'),section=params.get('section')||'events'
  if(origin==='weekly') {
-  const week=params.get('week')
-  return week&&/^\d{4}-W\d{2}$/.test(week)?`/weekly?week=${week}`:'/weekly'
+  const key=params.has('report')?'report':'week'
+ const week=params.get(key)
+  return week&&/^\d{4}-W\d{2}$/.test(week)?`/weekly?${key}=${week}`:'/weekly'
  }
  if(!sections.includes(section as Section))return '/meats'
  const next=new URLSearchParams(params)

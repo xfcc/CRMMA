@@ -17,16 +17,17 @@ type ReportPage = { rows: ReportSummary[]; next: string | null }
 export function WeeklyReports() {
   const language = useLanguage()
   const [params] = useSearchParams()
-  const week = params.get("week") ?? ""
+  const legacy = !params.has("report") && params.has("week")
+  const week = params.get("report") ?? params.get("week") ?? ""
   return <>
     <PageHeader title={language === "zh" ? "周报" : "Weekly reports"} aside={week && <Link
       to="/weekly" className="ui-button ui-button--secondary">{language === "zh" ? "查看最新周报" : "View latest reports"}</Link>} />
-    <WeeklyFeed key={week} week={week} language={language} />
+    <WeeklyFeed key={String(legacy)+week} legacy={legacy} week={week} language={language} />
   </>
 }
 
-function WeeklyFeed({ week, language }: { week: string; language: Language }) {
-  const initial = useData(() => readApplication<ReportPage>("weekly-reports", week ? { week } : {}), [week])
+function WeeklyFeed({ legacy, week, language }: { legacy: boolean; week: string; language: Language }) {
+  const initial = useData(() => readApplication<ReportPage>("weekly-reports", week ? { [legacy ? "archiveWeek" : "week"]:week } : {}), [legacy,week])
   const [older, setOlder] = useState<ReportPage[]>([])
   const [loadingMore, setLoadingMore] = useState(false)
   const [loadError, setLoadError] = useState(false)
@@ -75,7 +76,7 @@ function ReportArticle({ report, language }: { report: ReportSummary; language: 
   return <article aria-labelledby={title} className="overflow-hidden rounded-lg border bg-card">
     <div className="px-5 py-5 md:px-7">
       <h2 id={title} className="text-xl font-semibold">
-        <Link className="hover:text-primary" to={`/weekly?week=${report.week_id}`}>{formatWeekWithRange(report.week_id, language)}</Link>
+        <Link className="hover:text-primary" to={`/weekly?report=${report.week_id}`}>{formatWeekWithRange(report.week_id, language)}</Link>
       </h2>
       <div lang={zh ? "zh-CN" : "en"} className="mt-3 max-w-[80ch] space-y-2 text-sm leading-7">
         {paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}

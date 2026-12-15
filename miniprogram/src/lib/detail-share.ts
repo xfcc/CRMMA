@@ -1,3 +1,4 @@
+import {formatWeek} from '../shared/domain';
 import {language} from './language';
 import {profileUrl} from './presentation';
 
@@ -24,7 +25,7 @@ type Profile = {
   country_code?:string;
   reg_co?:string;
   status_name?:string;
-  captured_at?:string;
+  profile_week_id?:string;
   is_current?:boolean;
 };
 type Detail = {kind:'company'|'category';key:string;country:string;profile:Profile|null};
@@ -39,12 +40,6 @@ type Ink = {
   measureText(text:string):{width:number};
   drawImage(image:WechatMiniprogram.Image,x:number,y:number,width:number,height:number):void;
 };
-
-function dataDay(value:string|undefined){
-  if(!value)return '';
-  const time=Date.parse(value);
-  return Number.isFinite(time)?new Date(time+8*60*60*1000).toISOString().slice(0,10):'';
-}
 
 export function detailShareData(detail:Detail){
   const {kind,key,country,profile}=detail;
@@ -63,7 +58,7 @@ export function detailShareData(detail:Detail){
   const fields=company
     ? [{label:zh?'海关注册编号':'GACC registration no.',value:profile.reg_co||'—'},
        {label:zh?'注册状态':'Registration status',value:profile.status_name||'—'},
-       {label:zh?'数据日期':'Data date',value:dataDay(profile.captured_at)||'—'}]
+       {label:zh?'报告周':'Report week',value:formatWeek(profile.profile_week_id,zh?'zh':'en')}]
     : [{label:'HS',value:profile.hsCode||'—'},...(profile.ciqCode?[{label:'CIQ',value:profile.ciqCode}]:[])];
   return {share,cover:{name:name||type,type,scope,fields,
     note:profile.is_current===false?(zh?'仅历史记录':'Historical record'):''} satisfies Cover};

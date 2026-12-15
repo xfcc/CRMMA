@@ -49,7 +49,6 @@
   border-top: 1rpx dashed var(--line); border-bottom: 1rpx dashed var(--line);
   font-size: calc(23rpx * var(--font-scale, 1)); line-height: 1.45; overflow-wrap: anywhere;
 }
-.intro-updated-date { margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; }
 .intro-landscape {
   position: absolute; right: 0; bottom: 0; left: 0; height: 278rpx; opacity: var(--landscape-opacity);
   pointer-events: none;

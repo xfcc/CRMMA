@@ -3,7 +3,7 @@ import { Link } from "react-router-dom"
 import { dataApi } from "@/data-v4"
 import { useLanguage } from "@/layouts/AppShell"
 import { copy } from "@/lib/site-copy"
-import { formatDate, formatWeek, meatByType } from "@shared/contracts/domain"
+import { formatWeekDateRange, formatWeek, meatByType } from "@shared/contracts/domain"
 import { useData } from "@/lib/use-data"
 import { ErrorState, LoadingState } from "@/components/rewrite/States"
 import { PageHeader } from "@/components/rewrite/PageParts"
@@ -33,7 +33,7 @@ export function Home() {
             <Stat icon={<Tags />} label={text.ciq} value={item.ciq_category_count} />
             <Stat icon={<CalendarClock />} label={text.recentChanges} value={item.recent_event_count} />
           </div>
-          <p className="bg-card px-5 py-3 text-xs text-muted-foreground">{text.updated} · {formatDate(item.captured_at, language)}</p>
+          <p className="bg-card px-5 py-3 text-xs text-muted-foreground">{language === "zh" ? "报告周期" : "Reporting period"} · {formatWeekDateRange(item.latest_week_id, language)}</p>
         </Link>
       })}
     </section>

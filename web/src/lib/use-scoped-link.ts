@@ -6,6 +6,6 @@ export function useBrowseContext() {
 }
 export function useScopedLink(reportWeek?:string) {
  const params=useBrowseContext()
- if(reportWeek && params.get('origin')==='weekly')params.set('week',reportWeek)
+ if(reportWeek && params.get('origin')==='weekly'){params.delete('week');params.set('report',reportWeek)}
  return (path:string)=>scopedLink(path,params)
 }

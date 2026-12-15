@@ -6,11 +6,10 @@ const names = ['澳大利亚 Australia','新西兰 New Zealand','巴西 Brazil',
 const meats = ['0101','0102','0103']
 const meatNames = ['牛肉','猪肉','羊肉']
 const week = (i:number) => '2025-W0'+i
-const date = (i:number) => new Date(Date.UTC(2025,0,2+(i-1)*7,3)).toISOString()
 const latest = week(8)
 export const release = {
-  version:'demo-v1', publishedAt:date(8),
-  periods:meats.map(register_type=>({register_type,week_id:latest,captured_at:date(8)}))
+  version:'demo-report-v2',
+  periods:meats.map(register_type=>({register_type,week_id:latest}))
 }
 const unique = (xs:string[]) => Array.from(new Set(xs))
 const products = meats.flatMap((register_type,m)=>Array.from({length:8},(_,i)=>{
@@ -40,7 +39,7 @@ for(let i=0;i<49;i++){
   const company:Row={...base,register_type_name:meatNames[m],is_current:i!==48,
     first_seen_week_id:i===47?week(8):week(1),last_seen_week_id:i===48?week(7):latest,
     profile_week_id:i===48?week(7):latest,week_id:i===48?week(7):latest,
-    captured_at:date(i===48?7:8),region:n===0?['NSW','VIC','QLD'][i%3]:'unknown'}
+    region:n===0?['NSW','VIC','QLD'][i%3]:'unknown'}
   companies.push(company)
   const range=products.filter(p=>p.register_type===register_type)
   const app=reg_co+'-A'
@@ -57,7 +56,7 @@ for(let i=0;i<49;i++){
   const item=(j:number)=>{const p=range[(i+j)%8];return {hsCode:p.hs_code,ciqCode:p.ciq_code,
     hsCodeName:p.hs_code_name,ciqCodeName:p.ciq_code_name,applicationNo:j===5||j===6?reg_co+'-B':app}}
   function add(w:number,types:string[],fields:Row[]=[],plus:Row[]=[],minus:Row[]=[]){
-    events.push({...identity,week_id:week(w),event_id:reg_co+'-'+w,captured_at:date(w),
+    events.push({...identity,week_id:week(w),event_id:reg_co+'-'+w,
       previous_week_id:week(m===2&&w===6?4:w-1),event_types:types,profile_changes:fields,
       scopes_added:plus,scopes_removed:minus,atomic_change_count:Math.max(1,fields.length+plus.length+minus.length)})
   }
@@ -97,7 +96,6 @@ const stories=[
 const reports=stories.map(([body,body_en],i)=>({
   week_id:week(i+1),body:'【模拟】'+body,body_en:'[Demo] '+body_en,generated_release_id:release.version,
   event_count:events.filter(e=>e.week_id===week(i+1)).length,
-  ...(i?{comparison_start_at:date(i+1===6?4:i),comparison_end_at:date(i+1)}:{baseline_captured_at:date(1)})
 })).reverse()
 
 function summary(list:Row[],changes:Row[]){
@@ -112,7 +110,7 @@ function market(meat?:string,country?:string){
   return {...summary(companies.filter(c=>c.is_current&&match(c)),events.filter(match)),
     register_type:meat,register_type_name:meatNames[meats.indexOf(meat||'')],
     country_code:country,country_name:names[countries.indexOf(country||'')],
-    week_id:latest,latest_week_id:latest,captured_at:date(8),
+    week_id:latest,latest_week_id:latest,
     country_count:unique(companies.filter(c=>c.is_current&&match(c)).map(c=>c.country_code)).length}
 }
 export function query(q:Request):any{
@@ -182,7 +180,7 @@ export function query(q:Request):any{
     const rows=related(category_key),name=dimension==='hs'?p.hs_code_name:p.ciq_code_name
     const code=category_key.split('|')[2]
     return {dimension,category_key,code,name,name_count:1,search_text:name,register_type:p.register_type,
-      week_id:latest,captured_at:date(8),country_code:q.country||'',first_seen_week_id:week(1),last_seen_week_id:latest,
+      week_id:latest,country_code:q.country||'',first_seen_week_id:week(1),last_seen_week_id:latest,
       is_current:!!rows.length,company_count:rows.length,country_count:unique(rows.map(x=>x.country_code)).length,
       scope_count:rows.reduce((n,r)=>n+r.scope_count,0),latest_event_week_id:affected(category_key)[0]?.week_id??null}
   })

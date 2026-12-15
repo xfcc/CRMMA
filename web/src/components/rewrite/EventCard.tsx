@@ -31,7 +31,7 @@ export function EventCard({ event, language, reportWeek }: { event: MarketEvent;
             <CalendarRange />
           </span>
           <div>
-            <span className="event-period-label">{language === "zh" ? "发生周期" : "Event period"}</span>
+            <span className="event-period-label">{language === "zh" ? "报告周期" : "Reporting period"}</span>
             <WeekPeriod weekId={event.week_id} language={language} className="event-period-value" />
           </div>
         </div>

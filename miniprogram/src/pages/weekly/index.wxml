@@ -59,7 +59,6 @@
   </view>
   <view class="intro-updated">
     <text>{{zh ? '数据来源：海关总署' : 'Source: GACC'}}</text>
-    <text wx:if="{{rows.length && rows[0].updatedDateText}}" class="intro-updated-date">{{zh ? '更新时间：' : 'Updated: '}}{{rows[0].updatedDateText}}</text>
   </view>
   <view class="intro-scene">
     <view class="intro-landscape" aria-hidden="true">

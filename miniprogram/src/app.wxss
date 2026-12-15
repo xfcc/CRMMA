@@ -1,42 +1,25 @@
 @import "./styles/motion.wxss";
 
 page {
-  --primary: #7F1D1D;
-  --primary-strong: #991B1B;
-  --accent: #FEE7E7;
-  --ink: #27272A;
-  --muted: #71717A;
-  --canvas: #FCF8F8;
-  --dark: #1C1212;
+  --primary: #984F4F;
+  --pasture: grayscale(.93) sepia(.19) contrast(.94);
+  --positive: #306650;
+  --caution: #89551F;
+  --serif: "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", "SimSun", serif;
+  --accent: #F5EEEB;
+  --ink: #292929;
+  --muted: #676663;
+  --canvas: #FAF9F7;
   --surface: #FFFFFF;
-  --line: #EBDDDD;
-  --tone: #F7EEEE;
-  --action: #7F1D1D;
+  --line: #E4E1DC;
+  --tone: #F2EFEC;
+  --action: #292929;
   --on-action: #FFFFFF;
-  --canvas-wash: rgba(252,248,248,.7);
-  --landscape-opacity: 1;
+  --canvas-wash: rgba(250,249,247,.8);
   background: var(--canvas);
   color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
   line-height: 1.6;
-}
-
-@media (prefers-color-scheme: dark) {
-  page {
-    --primary: #F5B0AB;
-    --primary-strong: #E9948D;
-    --accent: #462626;
-    --ink: #F7EDED;
-    --muted: #C6B5B5;
-    --canvas: #1C1212;
-    --dark: #F7EDED;
-    --surface: #281B1B;
-    --line: #523838;
-    --tone: #342323;
-    --action: #A43D3D;
-    --canvas-wash: rgba(28,18,18,.86);
-    --landscape-opacity: .42;
-  }
 }
 
 .page {
@@ -45,11 +28,11 @@ page {
   font-size: calc(30rpx * var(--font-scale, 1));
 }
 .eyebrow { color: var(--primary); font-size: calc(23rpx * var(--font-scale, 1)); font-weight: 600; letter-spacing: 1.7rpx; }
-.title { margin: 12rpx 0 24rpx; font-size: calc(52rpx * var(--font-scale, 1)); font-weight: 700; line-height: 1.22; overflow-wrap: anywhere; }
+.title { font-family: var(--serif); margin: 12rpx 0 24rpx; font-size: calc(46rpx * var(--font-scale, 1)); font-weight: 700; line-height: 1.22; overflow-wrap: anywhere; }
 .subtitle { margin: 22rpx 0 14rpx; font-size: calc(36rpx * var(--font-scale, 1)); font-weight: 650; line-height: 1.28; overflow-wrap: anywhere; }
 .muted, .meta { color: var(--muted); font-size: calc(25rpx * var(--font-scale, 1)); line-height: 1.55; }
 .meta { margin-top: 8rpx; }
-.card { padding: 28rpx; margin: 20rpx 0; background: var(--surface); border: 1rpx solid var(--line); border-radius: 20rpx; }
+.card { padding: 28rpx; margin: 20rpx 0; background: var(--surface); border: 1rpx solid var(--line); border-radius: 12rpx; }
 .record { padding: 26rpx 0; border-bottom: 1rpx solid var(--line); }
 .record:active, .market-card:active { background: var(--tone); }
 .record-title { font-size: calc(34rpx * var(--font-scale, 1)); font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; }
@@ -89,6 +72,18 @@ button[disabled], .btn[disabled] { opacity: .45; }
 .period-box { margin: 20rpx 0 26rpx; padding: 18rpx 20rpx; border: 1rpx solid var(--line); border-radius: 14rpx; background: var(--tone); }
 .period-line { margin-top: 5rpx; font-size: calc(24rpx * var(--font-scale, 1)); font-variant-numeric: tabular-nums; }
 .toolbar { margin: 22rpx 0; }
+.directory-list {
+  overflow: hidden; border: 1rpx solid var(--line); border-radius: 12rpx;
+  padding: 0 24rpx; background: var(--surface);
+}
+button.directory-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 18rpx;
+  width: 100%; min-height: 44px; padding: 21rpx 0; text-align: left;
+  border-radius: 0; background: transparent; color: var(--ink); font-weight: 400;
+  transition: background-color var(--motion-press) var(--motion-ease);
+}
+button.directory-row + button.directory-row { border-top: 1rpx solid var(--line); }
+button.directory-row:active { opacity: 1; background: var(--tone); }
 .country-stats { display: flex; flex-wrap: wrap; gap: 4rpx 18rpx; margin-top: 8rpx; color: var(--muted); font-size: calc(23rpx * var(--font-scale, 1)); }
 .country-stats .number { color: var(--ink); }
 .query-tools { display: flex; align-items: center; justify-content: space-between; gap: 12rpx; margin: 8rpx 0 16rpx; }
@@ -132,7 +127,7 @@ button.company-filter-tag-selected { color: var(--primary); }
 button.query-action {
   display: flex; align-items: center; justify-content: center;
   height: 44px; min-height: 44px; padding: 0; background: var(--surface);
-  border: 1rpx solid var(--line); color: var(--primary);
+  border: 1rpx solid var(--line); color: var(--ink);
 }
 .query-icon { position: relative; display: block; width: 20px; height: 20px; }
 .query-icon-search::before { content: ''; position: absolute; width: 10px; height: 10px; top: 2px; left: 2px; border: 2px solid currentColor; border-radius: 50%; }
@@ -144,14 +139,14 @@ button.query-action {
 .search { display: flex; gap: 12rpx; margin-bottom: 16rpx; }
 .search input { flex: 1; min-width: 0; height: 88rpx; box-sizing: border-box; padding: 16rpx 20rpx; background: var(--surface); border: 1rpx solid var(--line); border-radius: 12rpx; }
 
-.tabs { display: flex; gap: 6rpx; margin: 24rpx 0 18rpx; padding: 6rpx; border: 1rpx solid var(--line); border-radius: 16rpx; background: var(--tone); }
-.tab { flex: 1; width: 0; min-width: 0; display: flex; justify-content: center; align-items: center; min-height: 44px; padding: 12rpx 6rpx; border-radius: 12rpx; background: transparent; color: var(--muted); text-align: center; font-weight: 600; transition: background-color var(--motion-state) var(--motion-ease), color var(--motion-state) var(--motion-ease); }
-.tab.active { color: var(--primary); background: var(--surface); }
+.tabs { display: flex; gap: 12rpx; margin: 24rpx 0 18rpx; border-bottom: 1rpx solid var(--line); }
+.tab { flex: 1; width: 0; min-width: 0; display: flex; justify-content: center; align-items: center; min-height: 44px; padding: 12rpx 6rpx; border-radius: 0; border-bottom: 4rpx solid transparent; background: transparent; color: var(--muted); text-align: center; font-weight: 600; transition: background-color var(--motion-state) var(--motion-ease), color var(--motion-state) var(--motion-ease); }
+.tab.active { color: var(--ink); border-bottom-color: var(--primary); font-weight: 700; }
 .disclosure-action { flex: none; width: auto; min-height: 44px; max-width: 55%; justify-content: flex-end; padding: 12rpx 0 12rpx 16rpx; background: transparent; }
 .pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12rpx; margin-top: 28rpx; }
 .pager button { flex: none; width: auto; max-width: 40%; }
 .pager text { font-variant-numeric: tabular-nums; }
-.sheet-mask { position: fixed; inset: 0; z-index: 10; background: rgba(28,18,18,.4); }
+.sheet-mask { position: fixed; inset: 0; z-index: 10; background: rgba(41,41,41,.4); }
 .sheet { position: fixed; right: 0; bottom: 0; left: 0; z-index: 11; max-height: 80vh; padding: 32rpx 32rpx calc(24rpx + env(safe-area-inset-bottom)); overflow-y: auto; border-radius: 24rpx 24rpx 0 0; background: var(--canvas); }
 .field { margin: 20rpx 0; }
 .field-label { margin-bottom: 8rpx; color: var(--muted); font-size: calc(26rpx * var(--font-scale, 1)); }
@@ -160,7 +155,7 @@ button.query-action {
 .section { margin-top: 30rpx; padding-top: 14rpx; border-top: 1rpx solid var(--line); }
 .notice { margin: 16rpx 0; padding: 16rpx 20rpx; border-radius: 12rpx; color: var(--primary); background: var(--accent); font-size: calc(26rpx * var(--font-scale, 1)); }
 .metric-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22rpx; }
-.metric-grid .number { color: var(--primary); font-size: calc(44rpx * var(--font-scale, 1)); line-height: 1.08; }
+.metric-grid .number { color: var(--ink); font-size: calc(44rpx * var(--font-scale, 1)); line-height: 1.08; }
 .metric-grid .muted { margin-top: 7rpx; }
 .detail-line { padding: 16rpx 0; border-bottom: 1rpx solid var(--line); overflow-wrap: anywhere; }
 .detail-line.row { box-sizing: border-box; min-height: 100rpx; }
@@ -168,4 +163,12 @@ button.query-action {
 
 @media (min-width: 720px) {
   .page { width: 100%; max-width: 680px; margin-left: auto; margin-right: auto; }
+}
+
+.company-section-title, .product-section-title, .section-heading {
+  display: flex; align-items: center; gap: 14rpx;
+}
+.company-section-title::before, .product-section-title::before, .section-heading::before {
+  content: ''; flex: none; width: 6rpx; height: 26rpx;
+  border-radius: 3rpx; background: var(--primary);
 }

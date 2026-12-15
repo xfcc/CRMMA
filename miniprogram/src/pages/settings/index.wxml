@@ -1,15 +1,24 @@
 <view style="background:#752525;color:white;text-align:center;padding:8rpx;font-size:24rpx">演示版 · 虚构数据 / Fictional data</view>
 <view class="page settings-page" style="--font-scale:{{fontScale || 1}}">
+  <view class="section-heading" role="heading">{{zh ? '语言设置' : 'Language'}}</view>
   <view class="card settings-card">
-    <view class="subtitle" role="heading">{{zh ? '默认语言' : 'Default language'}}</view>
     <radio-group bindchange="change">
-      <label class="detail-line row"><text>中文</text><radio value="zh" checked="{{selected === 'zh'}}" color="#B64A4A"/></label>
-      <label class="detail-line row"><text>English</text><radio value="en" checked="{{selected === 'en'}}" color="#B64A4A"/></label>
+      <label wx:for="{{languages}}" wx:key="code" class="detail-line row">
+        <text>{{item.name}}</text>
+        <radio class="native-radio" value="{{item.code}}" checked="{{selected === item.code}}"/>
+        <view wx:if="{{selected === item.code}}" class="check" aria-hidden="true"/>
+      </label>
     </radio-group>
   </view>
-
+  <view class="section-heading" role="heading">{{zh ? '关于红肉准入动态' : 'About Red Meat Access'}}</view>
   <view class="card settings-card">
-    <view class="subtitle" role="heading">{{zh ? '页面信息' : 'About this app'}}</view>
-    <view>CRMMA Demo</view>
+    <navigator class="detail-line row" url="/pages/guide/index" hover-class="pressed">
+      <text>{{zh ? '数据说明' : 'Data guide'}}</text><view class="arrow" aria-hidden="true"/>
+    </navigator>
+    <view class="detail-line row">
+      <text>{{zh ? '当前版本' : 'Version'}}</text>
+      <text class="muted">{{version || (zh ? '开发预览' : 'Preview')}}</text>
+    </view>
   </view>
+  <view class="signature">CRMMA Demo</view>
 </view>

@@ -36,7 +36,8 @@ const initialExpansion=():Expansion=>({open:false,eventsOpen:false,loading:false
 function presentReport(row:Report,lang:Language):Report {
   const weekTitle=formatWeek(row.week_id,lang);
   return {...row,weekTitle:lang==='zh'?weekTitle.replace(/ /g,''):weekTitle,
-    bodyText:lang==='zh'?row.body:(row.body_en?.trim()||'The English brief is not available yet. You can still view the recorded events.'),
+    bodyText:(lang==='zh'?row.body:row.body_en?.trim()||'The English brief is not available yet. You can still view the recorded events.')
+      ?.trim().replace(/(?:[ \t]*\r?\n)+/g,'\n\n'),
     comparisonText:formatWeekDateRange(row.week_id,lang)??undefined};
 }
 

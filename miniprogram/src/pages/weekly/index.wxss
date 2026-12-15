@@ -23,13 +23,14 @@
 }
 .weekly-brand-copy { min-width: 0; overflow-wrap: break-word; }
 .weekly-brand-name, .intro-description {
-  font-family: "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", "SimSun", serif;
+  font-family: var(--serif);
 }
 .weekly-brand-caption {
-  margin-top: 5rpx; color: var(--ink); font-size: calc(22rpx * var(--font-scale, 1));
+  margin-top: 5rpx; color: var(--muted); font-size: calc(22rpx * var(--font-scale, 1));
   line-height: 1.4; font-weight: 400;
 }
 .weekly-brand-mark {
+  filter: saturate(.62) brightness(1.3);
   flex: none; display: block; width: 66rpx; height: 66rpx;
 }
 .intro-scene {
@@ -39,40 +40,41 @@
 .intro-copy { position: relative; width: 67%; margin: 0 48rpx; }
 .intro-copy::after {
   content: ''; display: block; width: 64rpx; height: 4rpx; margin-top: 18rpx;
-  border-radius: 4rpx; background: linear-gradient(90deg, var(--primary-strong), #E5AAAA);
+  border-radius: 4rpx; background: var(--primary);
 }
-.intro-description { color: var(--dark); font-size: calc(34rpx * var(--font-scale, 1)); line-height: 1.33; font-weight: 700; }
+.intro-description { color: var(--ink); font-size: calc(34rpx * var(--font-scale, 1)); line-height: 1.33; font-weight: 700; }
 .intro-updated {
   position: relative; display: flex; align-items: baseline; justify-content: space-between;
   flex-wrap: wrap; gap: 4rpx 16rpx; box-sizing: border-box;
   margin: 26rpx 42rpx 0; padding: 12rpx 0; color: var(--muted); min-height: 60rpx;
-  border-top: 1rpx dashed var(--line); border-bottom: 1rpx dashed var(--line);
+  border-top: 1rpx solid var(--line); border-bottom: 1rpx solid var(--line);
   font-size: calc(23rpx * var(--font-scale, 1)); line-height: 1.45; overflow-wrap: anywhere;
 }
 .intro-landscape {
-  position: absolute; right: 0; bottom: 0; left: 0; height: 278rpx; opacity: var(--landscape-opacity);
+  position: absolute; right: 0; bottom: 0; left: 0; height: 278rpx;
   pointer-events: none;
 }
-.intro-landscape-image { display: block; width: 100%; height: 100%; }
+.intro-landscape-image { filter: var(--pasture); display: block; width: 100%; height: 100%; }
 .intro-landscape::after {
   position: absolute; inset: 0; content: '';
-  background: linear-gradient(to bottom, var(--canvas), transparent 23%, transparent 80%, var(--canvas));
+  background: linear-gradient(90deg, var(--canvas), transparent 56%), linear-gradient(180deg, var(--canvas), transparent 32%, transparent 75%, var(--canvas));
 }
 .weekly-page {
   padding: 0 34rpx calc(72rpx + env(safe-area-inset-bottom));
 }
 
 .issue-featured {
-  border: 1rpx solid var(--line); border-radius: 21rpx; overflow: hidden;
-  background: var(--action); box-shadow: 0 8rpx 24rpx rgba(127, 29, 29, .07);
+  border: 1rpx solid var(--line); border-top: 4rpx solid var(--primary); border-radius: 12rpx; overflow: hidden;
+  background: var(--surface);
 }
-.issue-head { padding: 20rpx 36rpx 0; border-radius: 21rpx 21rpx 0 0; background: var(--surface); }
+.issue-head { padding: 12rpx 36rpx 0; }
 .issue-kicker {
-  display: flex; align-items: center; gap: 14rpx; padding: 10rpx 27rpx;
-  color: var(--on-action); font-size: calc(26rpx * var(--font-scale, 1));
+  display: flex; align-items: center; gap: 14rpx; padding: 19rpx 36rpx 5rpx;
+  color: var(--primary); font-size: calc(26rpx * var(--font-scale, 1));
   font-weight: 600; line-height: 1.5;
 }
 .issue-kicker::before { content: ''; flex: none; width: 11rpx; height: 11rpx; border-radius: 50%; background: currentColor; }
+.issue-kicker::after { content: ''; flex: 1; height: 1rpx; background: var(--line); margin-left: 6rpx; }
 .issue-head-main { display: flex; flex-wrap: wrap; align-items: center; gap: 10rpx 16rpx; }
 .issue-period { flex: 1; min-width: 0; }
 .issue-head-main .issue-period { min-width: 55%; }
@@ -84,14 +86,14 @@
   margin-top: 8rpx; color: var(--muted); font-size: calc(24rpx * var(--font-scale, 1));
   font-weight: 400; line-height: 1.5; font-variant-numeric: tabular-nums;
 }
-.issue-featured .issue-number { font-size: calc(47rpx * var(--font-scale, 1)); font-weight: 700; }
+.issue-featured .issue-number { font-size: calc(45rpx * var(--font-scale, 1)); letter-spacing: -1rpx; font-weight: 700; }
 .issue-featured .issue-date { margin-top: 5rpx; }
 .issue-featured .report-count { flex: none; }
 .issue-featured .issue-content { padding: 15rpx 36rpx 0; background: var(--surface); }
 .issue-featured .report-body { padding: 14rpx 0 18rpx; border-top: 1rpx solid var(--line); }
 .report-body {
   display: block; white-space: pre-wrap; overflow-wrap: anywhere;
-  font-size: calc(28rpx * var(--font-scale, 1)); line-height: 1.57;
+  font-size: calc(28rpx * var(--font-scale, 1)); line-height: 1.68;
 }
 /* Match the report typography and keep the surface fixed through the reveal. */
 .skeleton-bar { height: .48em; border-radius: 6rpx; background: var(--tone); }
@@ -121,21 +123,22 @@
   display: flex; align-items: center; gap: 15rpx;
   color: var(--ink); font-size: calc(32rpx * var(--font-scale, 1)); font-weight: 700; line-height: 1.35;
 }
-.home-section-title::before { content: ''; flex: none; width: 10rpx; height: 32rpx; border-radius: 8rpx; background: var(--primary-strong); }
-.quick-links-scroll { width: 100%; margin-top: 18rpx; }
-.quick-links { display: inline-flex; gap: 17rpx; padding: 0 1rpx 10rpx; }
+.home-section-title::before { content: ''; flex: none; width: 6rpx; height: 26rpx; border-radius: 8rpx; background: var(--primary); }
+.quick-links { display: flex; gap: 12rpx; margin: 18rpx 0 10rpx; }
+.quick-large { flex-wrap: wrap; }
+.quick-large .quick-link { flex-basis: 45%; }
 .quick-link {
-  flex: 0 0 200rpx; width: 200rpx; min-height: 44px; box-sizing: border-box;
+  flex: 1 1 0; min-width: 0; min-height: 44px; box-sizing: border-box;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8rpx;
-  padding: 20rpx 8rpx; border: 1rpx solid var(--line); border-radius: 19rpx;
+  padding: 18rpx 4rpx; border: 1rpx solid var(--line); border-radius: 12rpx;
   background: var(--surface); color: var(--ink); font-size: calc(28rpx * var(--font-scale, 1)); font-weight: 600;
-  box-shadow: 0 5rpx 12rpx rgba(127, 29, 29, .06);
   line-height: 1.45; text-align: center; overflow-wrap: anywhere;
 }
 .quick-link { transition: background-color var(--motion-press) var(--motion-ease); }
 .quick-link-pressed { background: var(--accent); }
-.quick-icon { flex: none; width: 46rpx; height: 46rpx; }
-.quick-guide-icon { display: flex; align-items: center; justify-content: center; }
+.quick-icon { flex: none; width: 42rpx; height: 42rpx; }
+image.quick-icon { filter: grayscale(1) brightness(.98); }
+.quick-guide-icon { --primary: #383838; display: flex; align-items: center; justify-content: center; }
 .quick-guide-page {
   position: relative; box-sizing: border-box; width: 29rpx; height: 36rpx;
   border: 3rpx solid var(--primary); border-radius: 5rpx;
@@ -160,6 +163,7 @@
 .issue-archived + .issue-archived .archive-toggle { border-top: 1rpx solid var(--line); }
 .issue-archived .issue-content { padding-bottom: 16rpx; }
 .issue-archived .issue-number { font-size: calc(29rpx * var(--font-scale, 1)); font-weight: 700; }
+.issue-archived .report-count { padding-right: 0; background: transparent; color: var(--muted); font-weight: 500; }
 .issue-archived .issue-date { margin-top: 4rpx; }
 .archive-icon {
   flex: none; display: flex; align-items: center; justify-content: center;
@@ -191,15 +195,6 @@ button.report-toggle { transition: background-color var(--motion-press) var(--mo
 .report-events { padding: 14rpx 0 22rpx; }
 button.archive-more { width: 100%; margin-top: 28rpx; }
 
-@media (prefers-color-scheme: dark) {
-  .intro-landscape { height: 100%; opacity: 1; }
-  .intro-landscape-image { opacity: var(--landscape-opacity); }
-  .intro-landscape::after {
-    background: linear-gradient(to right, var(--canvas) 11%, transparent 53%, transparent 72%, var(--canvas) 90%),
-      linear-gradient(to bottom, var(--canvas), transparent 38%, transparent 68%, var(--canvas));
-  }
-  image.quick-icon { filter: brightness(2.1) saturate(.6); }
-}
 @media (min-width: 720px) {
   .weekly-cover, .weekly-sticky-nav .weekly-nav-row { width: 100%; max-width: 680px; margin: 0 auto; }
   .weekly-sticky-nav .weekly-nav-row { box-sizing: border-box; }

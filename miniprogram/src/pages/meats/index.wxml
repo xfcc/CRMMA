@@ -10,6 +10,7 @@
       <view class="record-title">{{item.name}}</view>
       <text class="market-arrow" aria-hidden="true">→</text>
     </view>
+    <view wx:if="{{item.weekText}}" class="market-week muted">{{zh ? '最新数据' : 'Latest data'}} · {{item.weekText}}</view>
     <view class="metric-grid market-metrics">
       <view><view class="number">{{item.ciq_category_count == null ? '—' : item.ciq_category_count}}</view><view class="muted">{{zh ? '具体产品' : 'Products'}}</view></view>
       <view><view class="number">{{item.company_count == null ? '—' : item.company_count}}</view><view class="muted">{{labels.records}}</view></view>

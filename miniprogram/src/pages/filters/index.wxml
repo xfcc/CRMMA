@@ -5,14 +5,14 @@
       <view class="field-label">{{item.label}}</view>
       <radio-group wx:if="{{item.inline}}" class="filter-options" data-key="{{item.key}}" bindchange="select">
         <label wx:for="{{item.choices}}" wx:for-item="choice" wx:for-index="choiceIndex" wx:key="value" class="filter-option">
-          <text>{{choice.label}}</text><radio value="{{choiceIndex}}" checked="{{choice.checked}}" color="#B64A4A"/>
+          <text>{{choice.label}}</text><radio value="{{choiceIndex}}" checked="{{choice.checked}}" color="#984F4F"/>
         </label>
       </radio-group>
       <picker wx:else range="{{item.choices}}" range-key="label" value="{{item.index}}" data-key="{{item.key}}" bindchange="choose">
         <view class="picker filter-picker"><text>{{item.valueLabel}}</text><text aria-hidden="true">⌄</text></view>
       </picker>
     </block>
-    <view wx:else class="row filter-switch"><text>{{item.label}}</text><switch checked="{{item.checked}}" data-key="{{item.key}}" bindchange="choose" color="#B64A4A"/></view>
+    <view wx:else class="row filter-switch"><text>{{item.label}}</text><switch checked="{{item.checked}}" data-key="{{item.key}}" bindchange="choose" color="#984F4F"/></view>
   </view>
   <view class="filter-page-actions">
     <button class="secondary" disabled="{{!canReset || submitting}}" bindtap="reset">{{labels.reset}}</button>

@@ -1,7 +1,7 @@
 .product-detail { --product-pad: 26rpx; }
 .product-overview {
-  padding: var(--product-pad); border: 1rpx solid var(--line); border-top: 5rpx solid var(--primary);
-  border-radius: 20rpx; background: var(--surface);
+  padding: var(--product-pad); border: 1rpx solid var(--line); border-top: 4rpx solid var(--primary);
+  border-radius: 12rpx; background: var(--surface);
 }
 .product-context { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4rpx 12rpx; color: var(--muted); font-size: calc(24rpx * var(--font-scale, 1)); }
 .product-context-divider { color: var(--primary); }
@@ -29,7 +29,7 @@ button.product-action { width: auto; max-width: 100%; min-height: 44px; margin: 
 .product-section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8rpx 12rpx; margin: 0 0 13rpx; }
 .product-section-title { font-size: calc(32rpx * var(--font-scale, 1)); font-weight: 700; line-height: 1.35; }
 .product-section-count { color: var(--muted); font-size: calc(24rpx * var(--font-scale, 1)); font-variant-numeric: tabular-nums; }
-.product-list { overflow: hidden; border: 1rpx solid var(--line); border-radius: 16rpx; background: var(--surface); }
+.product-list { overflow: hidden; border: 1rpx solid var(--line); border-radius: 12rpx; background: var(--surface); }
 button.product-result, button.product-list-more {
   box-sizing: border-box; width: 100%; min-height: 44px; margin: 0;
   display: flex; justify-content: space-between; align-items: center; gap: 12rpx;
@@ -40,7 +40,7 @@ button.product-list-more { color: var(--primary); font-size: calc(26rpx * var(--
 button.product-result:active, button.product-list-more:active { background: var(--tone); opacity: 1; }
 .product-result-copy { flex: 1; min-width: 0; }
 .product-result-name { margin-bottom: 4rpx; font-weight: 650; overflow-wrap: anywhere; }
-.product-chevron { flex: none; color: var(--primary); font-size: 1.3em; line-height: 1; }
+.product-chevron { flex: none; color: var(--muted); font-size: 1.3em; line-height: 1; }
 button.product-more-events { width: 100%; min-height: 44px; margin: 16rpx 0 0; }
 .product-names-scope { margin-bottom: 12rpx; }
 .product-name-record { padding: 14rpx var(--product-pad); overflow-wrap: anywhere; }

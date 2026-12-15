@@ -24,9 +24,10 @@ Component({
       const status=event.profile_changes.length===1&&event.profile_changes[0].field==='statusName'?event.profile_changes[0]:undefined;
       const statusOnly=status&&presentation.visualType.startsWith('registration-')&&!event.scopes_added.length&&!event.scopes_removed.length;
       const summary={
-        event_id:event.event_id,enterprise_name:event.enterprise_name,reg_co:event.reg_co,
+        visualType:presentation.visualType,event_id:event.event_id,enterprise_name:event.enterprise_name,reg_co:event.reg_co,
         weekText:formatWeek(event.week_id,lang),
-        scopeText:meatLabel(event.register_type,lang)+' · '+(event.country_name||event.country_code),
+        scopeText:meatLabel(event.register_type,lang)+' · '+(event.country_name||event.country_code)
+          +(event.enterprise_name && event.reg_co ? (zh?' · 注册编号 ':' · Reg. ')+event.reg_co:''),
         mobileSummary:statusOnly?[status.oldValue||'—',status.newValue||'—'].join(' → '):presentation.compactSummary,
       };
       if(!this.properties.companyHistory){

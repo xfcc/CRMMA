@@ -18,7 +18,7 @@
 <button wx:if="{{display.event_id && !companyHistory}}" class="event-row" style="width:100%;margin:0" hover-class="event-row-pressed" hover-start-time="{{0}}" hover-stay-time="{{75}}" bindtap="company">
   <view class="event-row-content">
     <view class="event-title">{{display.enterprise_name || display.reg_co}}</view>
-    <view class="event-summary">{{display.mobileSummary}}</view>
+    <view class="event-summary event-{{display.visualType}}">{{display.mobileSummary}}</view>
     <view class="event-meta">{{display.scopeText}}<text wx:if="{{!inWeekly}}"> · {{display.weekText}}</text></view>
   </view>
   <view class="event-arrow" aria-hidden="true"/>
@@ -26,7 +26,7 @@
 <view wx:elif="{{display.event_id}}" class="event-history {{detailHistory ? 'detail-history' : ''}}">
   <view wx:if="{{showWeek}}" class="event-meta {{detailHistory ? 'detail-event-week' : ''}}">{{display.weekText}}</view>
   <button wx:if="{{showCompany}}" class="event-row" style="width:100%;margin:0" bindtap="company"><text class="event-title">{{display.enterprise_name || display.reg_co}}</text><view class="event-arrow" aria-hidden="true"/></button>
-  <view class="event-summary">{{display.mobileSummary}}</view>
+  <view class="event-summary event-{{display.visualType}}">{{display.mobileSummary}}</view>
   <view wx:if="{{display.hasDetails}}" class="event-details">
     <view wx:if="{{display.previousText}}" class="event-comparison event-meta">{{display.previousText}} → {{display.weekText}}</view>
     <view wx:if="{{display.fields.length}}" class="event-change-group">

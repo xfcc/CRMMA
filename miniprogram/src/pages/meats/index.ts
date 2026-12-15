@@ -1,5 +1,44 @@
 import {registerPage} from '../../lib/native-page';
-import {query,checkVersion,currentRelease} from '../../lib/client';import {language,ui} from '../../lib/language';import {meats} from '../../shared/domain';import {browseUrl,errorText,title} from '../../lib/presentation';
-registerPage({data:{labels:ui.zh,zh:true,rows:[],loading:true,error:'',cached:false},_version:'',async onShow(){this.setData({labels:ui[language()],zh:language()==='zh'});title(ui[language()].meat);if(this._version){const check=await checkVersion();this.setData({cached:!check.ok});}
- if(!this._version||currentRelease()?.version!==this._version)await this.load();else this.setData({rows:this.data.rows.map((row:any)=>({...row,name:meats.find(meat=>meat.registerType===row.register_type)?.[language()]||row.name}))});
- },async load(){this.setData({loading:true,error:''});try{const result=await query<any[]>({kind:'overview'});this._version=result.release.version;this.setData({rows:meats.map(m=>({...result.data.find(x=>x.register_type===m.registerType),register_type:m.registerType,name:m[language()]})),cached:result.cached});}catch(e){this.setData({error:errorText(e)});}finally{this.setData({loading:false});}},open(e:WechatMiniprogram.TouchEvent){wx.navigateTo({url:browseUrl({axis:'meat',meat:e.currentTarget.dataset.meat},'categories')+'&catalog=1'});}});
+import {query,checkVersion,currentRelease} from '../../lib/client';
+import {language,ui} from '../../lib/language';
+import {meats,formatWeek} from '../../shared/domain';
+import {browseUrl,errorText,title} from '../../lib/presentation';
+
+type MarketRow={register_type:string;week_id?:string;latest_week_id?:string};
+function marketRows(rows:MarketRow[]){
+  const lang=language();
+  return meats.map(meat=>{
+    const row=rows.find(item=>item.register_type===meat.registerType);
+    const week=row?.week_id||row?.latest_week_id;
+    return {...row,register_type:meat.registerType,name:meat[lang],
+      weekText:week?formatWeek(week,lang):''};
+  });
+}
+
+registerPage({
+  data:{labels:ui.zh,zh:true,rows:[],loading:false,error:'',cached:false},
+  _version:'',
+  async onShow(){
+    const lang=language();
+    this.setData({labels:ui[lang],zh:lang==='zh'});
+    title(ui[lang].meat);
+    if(this._version){
+      const check=await checkVersion();
+      this.setData({cached:!check.ok});
+    }
+    if(!this._version||currentRelease()?.version!==this._version)await this.load();
+    else this.setData({rows:marketRows(this.data.rows)});
+  },
+  async load(){
+    this.setData({loading:true,error:''});
+    try{
+      const result=await query<MarketRow[]>({kind:'overview'});
+      this._version=result.release.version;
+      this.setData({rows:marketRows(result.data),cached:result.cached});
+    }catch(e){this.setData({error:errorText(e)});}
+    finally{this.setData({loading:false});}
+  },
+  open(e:WechatMiniprogram.TouchEvent){
+    wx.navigateTo({url:browseUrl({axis:'meat',meat:e.currentTarget.dataset.meat},'categories')+'&catalog=1'});
+  },
+});

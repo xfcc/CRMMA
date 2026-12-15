@@ -1,8 +1,8 @@
 .company-detail { --company-pad: 26rpx; }
 .company-overview, .company-registration {
-  padding: var(--company-pad); border: 1rpx solid var(--line); border-radius: 20rpx; background: var(--surface);
+  padding: var(--company-pad); border: 1rpx solid var(--line); border-radius: 12rpx; background: var(--surface);
 }
-.company-overview { border-top: 5rpx solid var(--primary); }
+.company-overview { border-top: 4rpx solid var(--primary); }
 .company-context, .company-overview-status {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 6rpx 12rpx;
 }
@@ -11,13 +11,13 @@
 }
 .company-separator { color: var(--primary); }
 .company-name {
-  margin: 12rpx 0 15rpx; font-size: calc(43rpx * var(--font-scale, 1)); font-weight: 700;
+  margin: 12rpx 0 15rpx; font-size: calc(40rpx * var(--font-scale, 1)); font-weight: 700;
   line-height: 1.28; overflow-wrap: anywhere;
 }
 .company-overview-status { align-items: center; }
 .company-status {
   display: inline-flex; align-items: center; max-width: 100%; padding: 3rpx 12rpx; border-radius: 8rpx;
-  background: var(--accent); color: var(--primary); font-size: calc(25rpx * var(--font-scale, 1)); font-weight: 650; overflow-wrap: anywhere;
+  background: var(--tone); color: var(--ink); font-size: calc(25rpx * var(--font-scale, 1)); font-weight: 650; overflow-wrap: anywhere;
 }
 .company-identity, .company-application-details {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13rpx 18rpx;
@@ -56,7 +56,7 @@ button.company-product {
 }
 .company-product-copy { flex: 1; min-width: 0; }
 .company-product-name { margin-bottom: 3rpx; font-size: calc(27rpx * var(--font-scale, 1)); font-weight: 650; }
-.company-chevron { color: var(--primary); flex: none; font-size: 1.3em; line-height: 1; }
+.company-chevron { color: var(--muted); flex: none; font-size: 1.3em; line-height: 1; }
 button.company-product-more { color: var(--primary); padding-bottom: 0; }
 button.company-product:active { background: var(--tone); opacity: 1; }
 .company-event-scope {
@@ -84,3 +84,5 @@ button.company-events-link:active { background: var(--tone); }
   .company-detail { --company-pad: 19rpx; }
   .company-name { font-size: calc(39rpx * var(--font-scale, 1)); }
 }
+
+.company-large .company-identity, .company-large .company-application-details { grid-template-columns: minmax(0, 1fr); }

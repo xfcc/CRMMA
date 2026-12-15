@@ -1,8 +1,8 @@
 button.search-result {
   display: flex; align-items: center; justify-content: space-between; gap: 16rpx;
-  min-height: 44px; padding: 20rpx 0; border-bottom: 1rpx solid var(--line); border-radius: 0;
+  min-height: 44px; padding: 22rpx 0; border-bottom: 1rpx solid var(--line); border-radius: 0;
   text-align: left; background: transparent; color: var(--ink);
 }
-.query-chevron { flex: none; color: var(--primary); font-size: 38rpx; }
+.query-chevron { flex: none; color: var(--muted); font-size: 38rpx; }
 .search-more { margin-top: 24rpx; }
 .company-search-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 4rpx 16rpx; margin-top: 8rpx; }

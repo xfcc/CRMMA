@@ -3,7 +3,7 @@
   <view class="issue-content">
     <text wx:if="{{item.bodyText}}" class="report-body {{reveal ? 'latest-enter latest-enter-body' : ''}}" selectable>{{item.bodyText}}</text>
     <button wx:if="{{item.event_count !== 0}}" class="report-toggle featured-toggle {{reveal ? 'latest-enter latest-enter-action' : ''}}" aria-expanded="{{expansion.eventsOpen || false}}" data-week="{{item.week_id}}" bindtap="toggle">
-      <text>{{expansion.eventsOpen ? (zh ? '收起事件明细' : 'Hide event details') : (zh ? '展开事件明细' : 'Show event details')}}</text>
+      <text>{{expansion.eventsOpen ? (zh ? '收起变化明细' : 'Hide changes') : (zh ? '查看 ' + item.event_count + ' 条变化' : 'View ' + item.event_count + (item.event_count === 1 ? ' change' : ' changes'))}}</text>
       <view class="report-chevron motion-chevron {{expansion.eventsOpen ? 'open' : ''}}" aria-hidden="true"/>
     </button>
     <view wx:if="{{item.event_count !== 0}}" class="motion-panel {{expansion.eventsOpen ? 'motion-panel-open' : ''}}" aria-hidden="{{!expansion.eventsOpen}}">
@@ -20,8 +20,7 @@
 <template name="home-shortcuts">
   <view class="home-shortcuts">
     <view class="home-section-title" role="heading">{{zh ? '快速入口' : 'Quick links'}}</view>
-    <scroll-view class="quick-links-scroll" scroll-x="{{true}}">
-      <view class="quick-links">
+      <view class="quick-links {{fontScale > 1.15 ? 'quick-large' : ''}}">
         <navigator class="quick-link" url="/pages/meats/index" open-type="navigate" hover-class="quick-link-pressed" hover-start-time="{{0}}" hover-stay-time="{{75}}">
           <image class="quick-icon" src="/assets/tabs/meats-active.png" mode="aspectFit" aria-hidden="true"/>
           <text>{{zh ? '红肉' : 'Red meat'}}</text>
@@ -39,7 +38,6 @@
           <text>{{zh ? '设置' : 'Settings'}}</text>
         </navigator>
       </view>
-    </scroll-view>
   </view>
 </template>
 <view class="weekly-sticky-nav {{compactNav ? 'is-visible' : ''}}" aria-hidden="{{!compactNav}}" style="padding-top:{{navTop}}px;--font-scale:{{fontScale || 1}}">
@@ -112,7 +110,7 @@
       <feedback error="{{error}}" empty="{{!error}}" empty-text="{{zh ? '暂无已发布周报' : 'No reports published yet'}}" bind:retry="retry"/>
     </view>
   </view>
-  <template is="home-shortcuts" data="{{zh: zh}}"/>
+  <template is="home-shortcuts" data="{{zh: zh, fontScale:fontScale}}"/>
   <block wx:for="{{rows}}" wx:key="week_id">
     <view wx:if="{{index === 1}}" class="home-section-title issue-archive-title" role="heading">{{zh ? '往期周报' : 'Earlier reports'}}</view>
     <view wx:if="{{index > 0}}" class="issue issue-archived {{index === 1 ? 'archive-first' : ''}} {{index === rows.length - 1 ? 'archive-last' : ''}}">

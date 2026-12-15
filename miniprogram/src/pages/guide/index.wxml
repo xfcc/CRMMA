@@ -1,12 +1,14 @@
 <view style="background:#752525;color:white;text-align:center;padding:8rpx;font-size:24rpx">演示版 · 虚构数据 / Fictional data</view>
 <view class="page guide-page" style="--font-scale:{{fontScale || 1}}">
   <view class="guide-intro">
-    <view class="guide-scope">{{zh ? '牛肉 · 猪肉 · 羊肉' : 'Beef · Pork · Lamb'}}</view>
-    <view class="guide-title" role="heading">{{zh ? '数据来源与统计口径' : 'Sources and definitions'}}</view>
-    <view class="guide-lead">{{zh ? '按周对比海关总署公开注册名录，记录境外生产企业的准入变化。' : 'We track changes in market access for overseas producers by comparing GACC’s public registers week by week.'}}</view>
+    <view class="guide-title" role="heading">{{zh ? '中国进口红肉准入' : 'Red meat access to China'}}</view>
+    <view class="guide-lead">{{zh ? '跟踪牛肉、猪肉和羊肉的境外生产企业注册名录，记录每周准入变化。' : 'We track weekly changes to overseas registrations for beef, pork and lamb.'}}</view>
+    <view class="guide-facts">
+      <view><text>{{zh ? '数据来源' : 'Source'}}</text>{{zh ? '海关总署公开注册信息' : 'GACC public register'}}</view>
+      <view><text>{{zh ? '更新频率' : 'Published'}}</text>{{zh ? '每周二' : 'Every Tuesday'}}</view>
+      <view><text>{{zh ? '统计周期' : 'Coverage'}}</text>{{zh ? '上周一至上周日' : 'Previous Monday through Sunday'}}</view>
+    </view>
   </view>
-
-  <view class="guide-section-label" role="heading">{{zh ? '阅读主题' : 'Topics'}}</view>
   <view class="guide-topics">
     <view wx:for="{{sections}}" wx:key="id" class="guide-topic">
       <button class="guide-toggle guide-topic-title {{expanded[item.id] ? 'is-open' : ''}}" aria-expanded="{{expanded[item.id] || false}}" data-id="{{item.id}}" bindtap="toggleSection">

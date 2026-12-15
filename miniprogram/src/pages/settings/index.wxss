@@ -1,9 +1,16 @@
-.settings-card { margin: 0 0 24rpx; }
-.settings-card .subtitle { margin: 0 0 16rpx; }
+.section-heading { margin: 8rpx 6rpx 14rpx; font-weight: 600; font-size: calc(28rpx * var(--font-scale, 1)); }
+.settings-card { margin: 0 0 32rpx; padding: 0 28rpx; }
+.settings-card .detail-line { position: relative; gap: 16rpx; }
 .settings-card .detail-line:last-child { border-bottom: 0; }
-.settings-contact-title { margin-bottom: 6rpx; font-weight: 600; }
+.native-radio { position: absolute; right: 0; opacity: 0; }
+.check, .arrow { flex: none; border: solid var(--primary); border-width: 0 4rpx 4rpx 0; transform: rotate(45deg); width: 12rpx; height: 24rpx; margin: -6rpx 10rpx 0; }
+.arrow { width: 14rpx; height: 14rpx; transform: rotate(-45deg); border-color: var(--muted); margin-top: 0; }
+.pressed { background: var(--tone); }
+.contact { padding: 24rpx 28rpx; }
 .settings-contact {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
   gap: 12rpx 20rpx; margin-top: 18rpx; padding-top: 16rpx; border-top: 1rpx solid var(--line);
 }
-.settings-email { color: var(--primary); font-weight: 600; overflow-wrap: anywhere; }
+.settings-email { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+.signature { margin: 48rpx 0 20rpx; text-align: center; font-size: calc(23rpx * var(--font-scale, 1)); color: var(--muted); }
+.signature view { color: var(--primary); font-family: var(--serif); font-size: calc(28rpx * var(--font-scale, 1)); letter-spacing: 4rpx; font-weight: 650; }

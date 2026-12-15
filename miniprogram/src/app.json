@@ -12,14 +12,12 @@
     "pages/search/index",
     "pages/filters/index"
   ],
-  "darkmode": true,
-  "themeLocation": "theme.json",
   "window": {
     "navigationBarTitleText": "红肉准入动态",
-    "navigationBarBackgroundColor": "@canvas",
-    "navigationBarTextStyle": "@navigationText",
-    "backgroundColor": "@canvas",
-    "backgroundTextStyle": "@backgroundText"
+    "navigationBarBackgroundColor": "#FAF9F7",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FAF9F7",
+    "backgroundTextStyle": "dark"
   },
   "sitemapLocation": "sitemap.json",
   "lazyCodeLoading": "requiredComponents",

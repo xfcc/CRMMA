@@ -1,14 +1,14 @@
-.market-heading { padding-top: 8rpx; padding-bottom: 18rpx; }
+.market-heading { padding: 0 0 14rpx; }
 .market-heading .title { margin-bottom: 10rpx; }
 .market-card {
-  margin: 18rpx 0;
-  padding: 22rpx 28rpx 18rpx;
-  border: 1rpx solid var(--line);
-  border-left: 6rpx solid var(--primary);
-  border-radius: 16rpx;
-  background: var(--surface);
+  margin: 20rpx 0; padding: 22rpx 28rpx 26rpx;
+  border: 1rpx solid var(--line); border-top: 4rpx solid var(--primary);
+  border-radius: 12rpx; background: var(--surface);
+  transition: background-color var(--motion-press) var(--motion-ease);
 }
-.market-card { transition: background-color var(--motion-press) var(--motion-ease); }
 .market-pressed { background: var(--tone); }
-.market-arrow { color: var(--primary); font-size: 36rpx; }
-.market-metrics { margin-top: 24rpx; }
+.market-card-heading .record-title { font: 700 calc(36rpx * var(--font-scale, 1)) / 1.3 var(--serif); }
+.market-arrow { color: var(--primary); font-size: 36rpx; line-height: 1; }
+.market-week { margin-top: 6rpx; }
+.market-metrics { margin-top: 18rpx; padding-top: 20rpx; border-top: 1rpx solid var(--line); }
+.market-metrics > view + view { padding-left: 26rpx; border-left: 1rpx solid var(--line); }

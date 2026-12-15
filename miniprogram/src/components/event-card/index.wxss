@@ -1,7 +1,7 @@
 .event-row, .event-history {
-  box-sizing: border-box; padding: 15rpx 0;
-  border-bottom: 1rpx solid var(--line, #EBDDDD);
-  color: var(--ink, #27272A); font-size: calc(27rpx * var(--font-scale, 1));
+  box-sizing: border-box; padding: 20rpx 0;
+  border-bottom: 1rpx solid var(--line, #E4E1DC);
+  color: var(--ink, #292929); font-size: calc(27rpx * var(--font-scale, 1));
   line-height: 1.4; overflow-wrap: anywhere;
 }
 button.event-row {
@@ -9,33 +9,33 @@ button.event-row {
   min-height: 44px; border-radius: 0; background: transparent; text-align: left; font-weight: 400;
 }
 .event-row { transition: background-color var(--motion-press, 0ms) var(--motion-ease, ease-out); }
-.event-row-pressed { opacity: 1; background: var(--tone, #F7EEEE); }
+.event-row-pressed { opacity: 1; background: var(--tone, #F2EFEC); }
 .event-row-content { flex: 1; min-width: 0; }
 .event-title { font-size: calc(29rpx * var(--font-scale, 1)); font-weight: 700; line-height: 1.3; }
-.event-summary { margin-top: 4rpx; color: var(--primary, #7F1D1D); }
-.event-meta { margin-top: 4rpx; color: var(--muted, #71717A); font-size: calc(23rpx * var(--font-scale, 1)); }
+.event-summary { margin-top: 6rpx; color: var(--ink, #292929); }
+.event-meta { overflow-wrap: anywhere; margin-top: 6rpx; color: var(--muted, #676663); font-size: calc(25rpx * var(--font-scale, 1)); }
 .event-arrow {
   flex: none; width: 10rpx; height: 10rpx; margin: 0 5rpx 0 0;
-  border-top: 2rpx solid var(--muted, #71717A); border-right: 2rpx solid var(--muted, #71717A);
+  border-top: 2rpx solid var(--muted, #676663); border-right: 2rpx solid var(--muted, #676663);
   transform: rotate(45deg);
 }
 .event-code {
   display: flex; align-items: center; gap: 10rpx;
   min-height: 44px; padding: 0; margin: 0; border-radius: 6rpx;
-  background: transparent; color: var(--primary, #7F1D1D); text-align: left;
+  background: transparent; color: var(--primary, #984F4F); text-align: left;
 }
-.event-details { margin-top: 4rpx; border-top: 1rpx solid var(--line, #EBDDDD); }
+.event-details { margin-top: 4rpx; border-top: 1rpx solid var(--line, #E4E1DC); }
 .event-comparison { padding: 10rpx 0; font-variant-numeric: tabular-nums; }
 .event-change-group { margin-top: 6rpx; }
 .event-group-title {
   display: flex; align-items: baseline; gap: 10rpx; padding: 8rpx 12rpx;
-  background: var(--tone, #F7EEEE); border-radius: 6rpx; font-weight: 650;
+  background: var(--tone, #F2EFEC); border-radius: 6rpx; font-weight: 650;
 }
-.event-change { padding: 12rpx 0 8rpx; border-bottom: 1rpx solid var(--line, #EBDDDD); }
+.event-change { padding: 12rpx 0 8rpx; border-bottom: 1rpx solid var(--line, #E4E1DC); }
 .event-change:last-child { border-bottom: 0; }
-.event-field-label { color: var(--ink, #27272A); font-size: calc(24rpx * var(--font-scale, 1)); font-weight: 650; }
-.event-old { color: var(--muted, #71717A); }
-.event-change-arrow { color: var(--primary, #7F1D1D); }
+.event-field-label { color: var(--ink, #292929); font-size: calc(24rpx * var(--font-scale, 1)); font-weight: 650; }
+.event-old { color: var(--muted, #676663); }
+.event-change-arrow { color: var(--primary, #984F4F); }
 .event-codes { display: flex; flex-wrap: wrap; gap: 0 8rpx; align-items: center; }
 .event-code {
   width: auto; padding: 0 10rpx; font-size: calc(22rpx * var(--font-scale, 1));
@@ -47,10 +47,14 @@ button.event-row {
   margin: 0 0 10rpx; color: var(--primary); font-weight: 650; font-variant-numeric: tabular-nums;
 }
 .detail-history button.event-row { min-height: 44px; padding: 7rpx 0; border: 0; }
-.detail-history .event-summary { display: block; margin: 0; color: var(--ink); font-weight: 600; }
+.detail-history .event-summary { display: block; margin: 0; font-weight: 600; }
 .detail-history .event-details { margin-top: 8rpx; border-top: 0; }
 .detail-history .event-comparison { padding: 4rpx 0 6rpx; }
 .detail-history .event-change-group { margin-top: 10rpx; border-left: 2rpx solid var(--line); padding-left: 14rpx; }
 .detail-history .event-group-title { padding: 0; background: transparent; color: var(--primary); font-size: calc(25rpx * var(--font-scale, 1)); }
 .detail-history .event-group-title .event-meta { margin-top: 0; }
 .detail-history .event-code { padding: 0 8rpx; }
+
+.event-company-added, .event-registration-restored { color: var(--positive, #306650); }
+.event-registration-paused { color: var(--caution, #89551F); }
+.event-registration-cancelled, .event-company-removed { color: var(--primary, #984F4F); }

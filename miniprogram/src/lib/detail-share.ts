@@ -6,11 +6,11 @@ const WIDTH=800;
 const HEIGHT=640;
 const MARGIN=56;
 const INNER=WIDTH-2*MARGIN;
-const PAPER='#FCF8F8';
-const INK='#27272A';
-const RED='#7F1D1D';
-const MUTED='#66595A';
-const LINE='#E5CDCD';
+const PAPER='#FAF9F7';
+const INK='#292929';
+const RED='#984F4F';
+const MUTED='#676663';
+const LINE='#E4E1DC';
 const BACKDROP='/assets/share/detail-cover-base.jpg';
 
 type SharePage = WechatMiniprogram.Page.ICustomShareContent;
